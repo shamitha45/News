@@ -1,156 +1,133 @@
 /* ==========================================================================
-   AMRITA CHENNAI DISPATCH — Application Logic (script.js)
-   Requires data.js (ChronicleDataStore)
+   AMRITA CAMPUS DISPATCH & VISUAL DIRECTORY — Application Controller (script.js)
+   Requires data.js (window.DispatchStore)
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const Store = window.ChronicleDataStore;
+  const Store = window.DispatchStore;
+
+  /**
+   * OPTIONAL GEMINI VISION API CONFIGURATION
+   * Leave API_KEY blank for 100% offline/local operation, or paste a key
+   * directly here (or via the UI hook inside the Campus Photo Lookup modal).
+   */
+  const GEMINI_VISION_CONFIG = {
+    API_KEY: "",
+    ENDPOINT: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+  };
 
   /* ------------------------------------------------------------------------
-     Architectural / Facility Vector Plates (Clean Tactile Zine Style)
+     Architectural Vector Plates (Clean Swiss Editorial Illustrations)
      ------------------------------------------------------------------------ */
-  function renderVectorPlate(plateKey, label) {
+  function getPlacePlateSVG(plateKey, label) {
     const plates = {
       academic: `
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="600" height="340" fill="#F6F4EF"/>
-          <rect x="18" y="18" width="564" height="304" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <rect x="96" y="94" width="408" height="172" fill="#FFFFFF" stroke="#141414" stroke-width="1.6"/>
-          <rect x="234" y="70" width="132" height="24" fill="#8B1E3F" stroke="#141414" stroke-width="1.4"/>
-          <g fill="#ECE9E1" stroke="#141414" stroke-width="1.2">
-            <rect x="122" y="122" width="16" height="144"/><rect x="172" y="122" width="16" height="144"/>
-            <rect x="222" y="122" width="16" height="144"/><rect x="362" y="122" width="16" height="144"/>
-            <rect x="412" y="122" width="16" height="144"/><rect x="462" y="122" width="16" height="144"/>
+        <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <rect width="600" height="320" fill="#F7F6F2"/>
+          <rect x="16" y="16" width="568" height="288" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="92" y="88" width="416" height="164" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+          <rect x="234" y="64" width="132" height="24" fill="#8B1E3F" stroke="#18181B" stroke-width="1.3"/>
+          <g fill="#F0EEE8" stroke="#18181B" stroke-width="1.2">
+            <rect x="118" y="114" width="16" height="138"/><rect x="168" y="114" width="16" height="138"/>
+            <rect x="218" y="114" width="16" height="138"/><rect x="366" y="114" width="16" height="138"/>
+            <rect x="416" y="114" width="16" height="138"/><rect x="466" y="114" width="16" height="138"/>
           </g>
-          <rect x="256" y="122" width="88" height="144" fill="#F6F4EF" stroke="#141414" stroke-width="1.5"/>
-          <path d="M278 266 V202 A22 22 0 0 1 322 202 V266 Z" fill="#8B1E3F" fill-opacity="0.18" stroke="#8B1E3F" stroke-width="1.5"/>
-          <line x1="18" y1="266" x2="582" y2="266" stroke="#141414" stroke-width="1.5"/>
-          <text x="34" y="302" font-family="monospace" font-size="11" fill="#5C5B57">FACILITY PLATE // ACADEMIC BLOCKS</text>
+          <rect x="256" y="114" width="88" height="138" fill="#F7F6F2" stroke="#18181B" stroke-width="1.4"/>
+          <path d="M278 252 V192 A22 22 0 0 1 322 192 V252 Z" fill="#8B1E3F" fill-opacity="0.16" stroke="#8B1E3F" stroke-width="1.4"/>
+          <line x1="16" y1="252" x2="584" y2="252" stroke="#18181B" stroke-width="1.4"/>
+          <text x="32" y="286" font-family="monospace" font-size="11" fill="#52525B">BLOCK A // MAIN ACADEMIC BLOCK</text>
         </svg>`,
       library: `
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="600" height="340" fill="#F6F4EF"/>
-          <rect x="18" y="18" width="564" height="304" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <rect x="64" y="62" width="145" height="204" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <rect x="391" y="62" width="145" height="204" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <g stroke="#141414" stroke-width="1.2">
-            <line x1="64" y1="112" x2="209" y2="112"/><line x1="64" y1="162" x2="209" y2="162"/><line x1="64" y1="212" x2="209" y2="212"/>
-            <line x1="391" y1="112" x2="536" y2="112"/><line x1="391" y1="162" x2="536" y2="162"/><line x1="391" y1="212" x2="536" y2="212"/>
+        <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <rect width="600" height="320" fill="#F7F6F2"/>
+          <rect x="16" y="16" width="568" height="288" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="64" y="56" width="144" height="196" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="392" y="56" width="144" height="196" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <g stroke="#18181B" stroke-width="1.2">
+            <line x1="64" y1="104" x2="208" y2="104"/><line x1="64" y1="152" x2="208" y2="152"/><line x1="64" y1="200" x2="208" y2="200"/>
+            <line x1="392" y1="104" x2="536" y2="104"/><line x1="392" y1="152" x2="536" y2="152"/><line x1="392" y1="200" x2="536" y2="200"/>
           </g>
-          <g fill="#8B1E3F" stroke="#141414" stroke-width="1">
-            <rect x="78" y="78" width="12" height="34"/><rect x="94" y="82" width="10" height="30" fill="#ECE9E1"/>
-            <rect x="108" y="76" width="13" height="36" fill="#5C5B57"/><rect x="405" y="128" width="12" height="34"/>
-            <rect x="421" y="132" width="14" height="30" fill="#ECE9E1"/><rect x="439" y="126" width="10" height="36" fill="#5C5B57"/>
+          <g fill="#8B1E3F" stroke="#18181B" stroke-width="1">
+            <rect x="78" y="70" width="12" height="34"/><rect x="94" y="74" width="10" height="30" fill="#F0EEE8"/>
+            <rect x="108" y="68" width="13" height="36" fill="#52525B"/><rect x="406" y="118" width="12" height="34"/>
+            <rect x="422" y="122" width="14" height="30" fill="#F0EEE8"/><rect x="440" y="116" width="10" height="36" fill="#52525B"/>
           </g>
-          <rect x="236" y="200" width="128" height="66" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <line x1="300" y1="200" x2="300" y2="138" stroke="#141414" stroke-width="1.8"/>
-          <polygon points="274,138 326,138 314,118 286,118" fill="#8B1E3F" stroke="#141414" stroke-width="1.4"/>
-          <line x1="18" y1="266" x2="582" y2="266" stroke="#141414" stroke-width="1.5"/>
-          <text x="34" y="302" font-family="monospace" font-size="11" fill="#5C5B57">FACILITY PLATE // CENTRAL LIBRARY</text>
+          <rect x="236" y="188" width="128" height="64" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <line x1="300" y1="188" x2="300" y2="128" stroke="#18181B" stroke-width="1.8"/>
+          <polygon points="274,128 326,128 314,108 286,108" fill="#8B1E3F" stroke="#18181B" stroke-width="1.3"/>
+          <line x1="16" y1="252" x2="584" y2="252" stroke="#18181B" stroke-width="1.4"/>
+          <text x="32" y="286" font-family="monospace" font-size="11" fill="#52525B">BLOCK A EAST // CENTRAL LIBRARY</text>
         </svg>`,
       labs: `
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="600" height="340" fill="#F6F4EF"/>
-          <rect x="18" y="18" width="564" height="304" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <rect x="68" y="84" width="210" height="140" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <rect x="84" y="100" width="120" height="84" fill="#141414"/>
-          <path d="M90 142 Q108 108 126 142 T162 142 T196 142" fill="none" stroke="#F6F4EF" stroke-width="2"/>
-          <circle cx="236" cy="120" r="10" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <circle cx="236" cy="154" r="10" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <rect x="326" y="168" width="204" height="56" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <path d="M366 168 L386 110 L446 96" fill="none" stroke="#8B1E3F" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="386" cy="110" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <line x1="18" y1="266" x2="582" y2="266" stroke="#141414" stroke-width="1.5"/>
-          <text x="34" y="302" font-family="monospace" font-size="11" fill="#5C5B57">FACILITY PLATE // LABORATORIES</text>
+        <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <rect width="600" height="320" fill="#F7F6F2"/>
+          <rect x="16" y="16" width="568" height="288" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="68" y="76" width="210" height="136" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="84" y="92" width="120" height="82" fill="#18181B"/>
+          <path d="M90 133 Q108 100 126 133 T162 133 T196 133" fill="none" stroke="#F7F6F2" stroke-width="2"/>
+          <circle cx="236" cy="112" r="10" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <circle cx="236" cy="146" r="10" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="326" y="158" width="204" height="54" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <path d="M366 158 L386 104 L446 90" fill="none" stroke="#8B1E3F" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="386" cy="104" r="6" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <line x1="16" y1="252" x2="584" y2="252" stroke="#18181B" stroke-width="1.4"/>
+          <text x="32" y="286" font-family="monospace" font-size="11" fill="#52525B">BLOCK B // ECE &amp; ROBOTICS LABS</text>
         </svg>`,
       auditorium: `
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="600" height="340" fill="#F6F4EF"/>
-          <rect x="18" y="18" width="564" height="304" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <rect x="86" y="60" width="428" height="154" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <path d="M86 60 Q152 104 86 186 Z" fill="#8B1E3F" stroke="#141414" stroke-width="1.3"/>
-          <path d="M514 60 Q448 104 514 186 Z" fill="#8B1E3F" stroke="#141414" stroke-width="1.3"/>
-          <rect x="200" y="82" width="200" height="96" fill="#F6F4EF" stroke="#141414" stroke-width="1.2"/>
-          <rect x="286" y="158" width="28" height="56" fill="#ECE9E1" stroke="#141414" stroke-width="1.4"/>
-          <path d="M114 238 Q300 220 486 238" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <path d="M92 260 Q300 240 508 260" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <text x="34" y="302" font-family="monospace" font-size="11" fill="#5C5B57">FACILITY PLATE // AUDITORIUM</text>
+        <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <rect width="600" height="320" fill="#F7F6F2"/>
+          <rect x="16" y="16" width="568" height="288" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="86" y="54" width="428" height="148" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <path d="M86 54 Q152 96 86 176 Z" fill="#8B1E3F" stroke="#18181B" stroke-width="1.2"/>
+          <path d="M514 54 Q448 96 514 176 Z" fill="#8B1E3F" stroke="#18181B" stroke-width="1.2"/>
+          <rect x="200" y="76" width="200" height="92" fill="#F7F6F2" stroke="#18181B" stroke-width="1.2"/>
+          <rect x="286" y="148" width="28" height="54" fill="#F0EEE8" stroke="#18181B" stroke-width="1.3"/>
+          <path d="M114 226 Q300 208 486 226" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <path d="M92 248 Q300 228 508 248" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <text x="32" y="286" font-family="monospace" font-size="11" fill="#52525B">BLOCK C // MAIN AUDITORIUM</text>
         </svg>`,
       cafeteria: `
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="600" height="340" fill="#F6F4EF"/>
-          <rect x="18" y="18" width="564" height="304" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <polygon points="82,116 300,62 518,116" fill="#8B1E3F" fill-opacity="0.16" stroke="#141414" stroke-width="1.5"/>
-          <rect x="108" y="116" width="384" height="150" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <rect x="144" y="192" width="312" height="22" fill="#ECE9E1" stroke="#141414" stroke-width="1.3"/>
-          <path d="M276 142 H324 V172 A20 20 0 0 1 276 172 Z" fill="#F6F4EF" stroke="#141414" stroke-width="1.5"/>
-          <path d="M324 148 H335 A7 7 0 0 1 335 164 H324" fill="none" stroke="#141414" stroke-width="1.4"/>
-          <line x1="18" y1="266" x2="582" y2="266" stroke="#141414" stroke-width="1.5"/>
-          <text x="34" y="302" font-family="monospace" font-size="11" fill="#5C5B57">FACILITY PLATE // CAFETERIA</text>
+        <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <rect width="600" height="320" fill="#F7F6F2"/>
+          <rect x="16" y="16" width="568" height="288" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <polygon points="82,108 300,56 518,108" fill="#8B1E3F" fill-opacity="0.16" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="108" y="108" width="384" height="144" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <rect x="144" y="182" width="312" height="22" fill="#F0EEE8" stroke="#18181B" stroke-width="1.2"/>
+          <path d="M276 132 H324 V162 A20 20 0 0 1 276 162 Z" fill="#F7F6F2" stroke="#18181B" stroke-width="1.4"/>
+          <path d="M324 138 H335 A7 7 0 0 1 335 154 H324" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <line x1="16" y1="252" x2="584" y2="252" stroke="#18181B" stroke-width="1.4"/>
+          <text x="32" y="286" font-family="monospace" font-size="11" fill="#52525B">COMMONS // CAMPUS CAFETERIA</text>
         </svg>`,
       sports: `
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="600" height="340" fill="#F6F4EF"/>
-          <rect x="18" y="18" width="564" height="304" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <ellipse cx="300" cy="170" rx="205" ry="88" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <ellipse cx="300" cy="170" rx="126" ry="50" fill="none" stroke="#5C5B57" stroke-width="1.2" stroke-dasharray="5 4"/>
-          <rect x="256" y="156" width="88" height="28" fill="#ECE9E1" stroke="#141414" stroke-width="1.3"/>
-          <line x1="270" y1="164" x2="270" y2="176" stroke="#8B1E3F" stroke-width="2"/>
-          <line x1="330" y1="164" x2="330" y2="176" stroke="#8B1E3F" stroke-width="2"/>
-          <text x="34" y="302" font-family="monospace" font-size="11" fill="#5C5B57">FACILITY PLATE // SPORTS GROUNDS</text>
-        </svg>`,
-      hostels: `
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="600" height="340" fill="#F6F4EF"/>
-          <rect x="18" y="18" width="564" height="304" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <rect x="94" y="76" width="190" height="190" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <rect x="316" y="96" width="190" height="170" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/>
-          <g fill="#ECE9E1" stroke="#141414" stroke-width="1.1">
-            <rect x="118" y="98" width="32" height="26"/><rect x="172" y="98" width="32" height="26"/><rect x="226" y="98" width="32" height="26"/>
-            <rect x="118" y="142" width="32" height="26"/><rect x="172" y="142" width="32" height="26"/><rect x="226" y="142" width="32" height="26"/>
-            <rect x="340" y="120" width="32" height="26"/><rect x="394" y="120" width="32" height="26"/><rect x="448" y="120" width="32" height="26"/>
-            <rect x="340" y="166" width="32" height="26"/><rect x="394" y="166" width="32" height="26"/><rect x="448" y="166" width="32" height="26"/>
-          </g>
-          <rect x="168" y="210" width="42" height="56" fill="#8B1E3F" fill-opacity="0.2" stroke="#8B1E3F" stroke-width="1.4"/>
-          <line x1="18" y1="266" x2="582" y2="266" stroke="#141414" stroke-width="1.5"/>
-          <text x="34" y="302" font-family="monospace" font-size="11" fill="#5C5B57">FACILITY PLATE // HOSTELS</text>
-        </svg>`,
-      transport: `
-        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="600" height="340" fill="#F6F4EF"/>
-          <rect x="18" y="18" width="564" height="304" fill="none" stroke="#141414" stroke-width="1.5"/>
-          <rect x="118" y="114" width="364" height="112" rx="8" fill="#FFFFFF" stroke="#141414" stroke-width="1.6"/>
-          <rect x="118" y="186" width="364" height="15" fill="#8B1E3F"/>
-          <g fill="#F6F4EF" stroke="#141414" stroke-width="1.2">
-            <rect x="138" y="132" width="54" height="40"/><rect x="202" y="132" width="54" height="40"/>
-            <rect x="266" y="132" width="54" height="40"/><rect x="330" y="132" width="54" height="40"/>
-            <rect x="396" y="132" width="66" height="46"/>
-          </g>
-          <circle cx="194" cy="236" r="22" fill="#ECE9E1" stroke="#141414" stroke-width="1.8"/>
-          <circle cx="404" cy="236" r="22" fill="#ECE9E1" stroke="#141414" stroke-width="1.8"/>
-          <line x1="18" y1="260" x2="582" y2="260" stroke="#141414" stroke-width="1.5"/>
-          <text x="34" y="302" font-family="monospace" font-size="11" fill="#5C5B57">FACILITY PLATE // TRANSPORT &amp; BUS BAY</text>
+        <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <rect width="600" height="320" fill="#F7F6F2"/>
+          <rect x="16" y="16" width="568" height="288" fill="none" stroke="#18181B" stroke-width="1.4"/>
+          <ellipse cx="300" cy="158" rx="205" ry="84" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+          <ellipse cx="300" cy="158" rx="126" ry="48" fill="none" stroke="#52525B" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <rect x="256" y="144" width="88" height="28" fill="#F0EEE8" stroke="#18181B" stroke-width="1.2"/>
+          <line x1="270" y1="152" x2="270" y2="164" stroke="#8B1E3F" stroke-width="2"/>
+          <line x1="330" y1="152" x2="330" y2="164" stroke="#8B1E3F" stroke-width="2"/>
+          <text x="32" y="286" font-family="monospace" font-size="11" fill="#52525B">WEST GROUNDS // SPORTS COMPLEX</text>
         </svg>`
     };
     return plates[plateKey] || plates.academic;
   }
 
   /* ------------------------------------------------------------------------
-     State
+     Application State
      ------------------------------------------------------------------------ */
   const state = {
-    activeSection: "All Updates",
-    filterQuery: "",
-    viewMode: "feed", // "feed" | "lens"
-    isAdmin: Store.isAdminLoggedIn(),
-    articles: Store.getArticles(),
-    locations: Store.getLocations(),
-    selectedLocationId: "academic-blocks",
-    lensMatchNote: "Select a verified campus space or upload a photo to inspect its guide.",
-    activeReaderArticleId: null,
-    pendingArticlePhoto: null
+    activeCategory: "All Updates",
+    searchQuery: "",
+    isAdmin: Store.isAdmin(),
+    demoBadgeVisible: Store.isDemoBadgeVisible(),
+    posts: Store.getPosts(),
+    selectedPlaceId: Store.CAMPUS_PLACES[0].id,
+    lookupMatchNote: "Select a verified landmark preset or upload a photo to inspect its Place Dossier.",
+    activeReaderPostId: null,
+    pendingUploadedImageData: null
   };
 
   /* ------------------------------------------------------------------------
@@ -158,136 +135,134 @@
      ------------------------------------------------------------------------ */
   const el = {
     liveDate: document.getElementById("live-date"),
-    activeNoticesCount: document.getElementById("active-notices-count"),
-    accessModeBadge: document.getElementById("access-mode-badge"),
-    openDeskBtn: document.getElementById("open-desk-btn"),
-    headerAdminBtn: document.getElementById("header-admin-btn"),
+    topAdminBtn: document.getElementById("top-admin-btn"),
     footerAdminBtn: document.getElementById("footer-admin-btn"),
-    publishingStatusText: document.getElementById("publishing-status-text"),
-    verifiedSpotsCount: document.getElementById("verified-spots-count"),
     brandHomeLink: document.getElementById("brand-home-link"),
+    searchInput: document.getElementById("search-input"),
+    clearSearchBtn: document.getElementById("clear-search-btn"),
+    openLookupHeaderBtn: document.getElementById("open-lookup-header-btn"),
+    categoryTabs: document.getElementById("category-tabs"),
+    accessPill: document.getElementById("access-pill"),
 
-    sectionTabs: document.querySelectorAll(".pill-tab"),
-    filterInput: document.getElementById("filter-input"),
-    clearFilterBtn: document.getElementById("clear-filter-btn"),
-    navLensBtn: document.getElementById("nav-lens-btn"),
+    editorialControlBar: document.getElementById("editorial-control-bar"),
+    openComposeBtn: document.getElementById("open-compose-btn"),
+    openImporterBtn: document.getElementById("open-importer-btn"),
+    resetDemoBtn: document.getElementById("reset-demo-btn"),
+    adminLogoutBtn: document.getElementById("admin-logout-btn"),
 
-    dispatchFeedView: document.getElementById("dispatch-feed-view"),
-    adminToolbarBanner: document.getElementById("admin-toolbar-banner"),
-    bannerNewPostBtn: document.getElementById("banner-new-post-btn"),
-    bannerClearSamplesBtn: document.getElementById("banner-clear-samples-btn"),
-    spotlightStrip: document.getElementById("spotlight-strip"),
-    feedHeading: document.getElementById("feed-heading"),
-    feedCountLabel: document.getElementById("feed-count-label"),
-    bentoFeedGrid: document.getElementById("bento-feed-grid"),
+    feedSectionTitle: document.getElementById("feed-section-title"),
+    feedStatusNote: document.getElementById("feed-status-note"),
+    resetFiltersBtn: document.getElementById("reset-filters-btn"),
+    feedList: document.getElementById("feed-list"),
 
-    campusLensView: document.getElementById("campus-lens-view"),
-    lensBackBtn: document.getElementById("lens-back-btn"),
-    footerLensBtn: document.getElementById("footer-lens-btn"),
-    lensDropzone: document.getElementById("lens-dropzone"),
-    lensFileInput: document.getElementById("lens-file-input"),
-    lensCameraInput: document.getElementById("lens-camera-input"),
-    lensChooseBtn: document.getElementById("lens-choose-btn"),
-    lensSnapBtn: document.getElementById("lens-snap-btn"),
-    dropzoneIdle: document.getElementById("dropzone-idle"),
-    dropzoneActive: document.getElementById("dropzone-active"),
-    lensPreviewImg: document.getElementById("lens-preview-img"),
-    lensFileMeta: document.getElementById("lens-file-meta"),
-    lensClearBtn: document.getElementById("lens-clear-btn"),
-    geminiKeyInput: document.getElementById("gemini-key-input"),
-    saveGeminiKeyBtn: document.getElementById("save-gemini-key-btn"),
-    geminiStatusText: document.getElementById("gemini-status-text"),
-    verifiedZonesGrid: document.getElementById("verified-zones-grid"),
-    verifiedGuideSheet: document.getElementById("verified-guide-sheet"),
+    sidebarDropzone: document.getElementById("sidebar-dropzone"),
+    sidebarFileInput: document.getElementById("sidebar-file-input"),
+    sidebarOpenFullLookup: document.getElementById("sidebar-open-full-lookup"),
+    sidebarPresetsGrid: document.getElementById("sidebar-presets-grid"),
+    footerLookupBtn: document.getElementById("footer-lookup-btn"),
 
-    readerBackdrop: document.getElementById("reader-backdrop"),
+    demoModeToggleBtn: document.getElementById("demo-mode-toggle-btn"),
+    demoModeLabel: document.getElementById("demo-mode-label"),
+
+    // Reader Modal
+    readerModal: document.getElementById("reader-modal"),
     readerCategory: document.getElementById("reader-category"),
     readerUrgent: document.getElementById("reader-urgent"),
-    readerSample: document.getElementById("reader-sample"),
-    readerShareBtn: document.getElementById("reader-share-btn"),
+    readerDemo: document.getElementById("reader-demo"),
+    readerCopyBtn: document.getElementById("reader-copy-btn"),
     readerCloseBtn: document.getElementById("reader-close-btn"),
-    readerSource: document.getElementById("reader-source"),
-    readerNoticeId: document.getElementById("reader-notice-id"),
+    readerDept: document.getElementById("reader-dept"),
+    readerRef: document.getElementById("reader-ref"),
     readerDate: document.getElementById("reader-date"),
+    readerLocationBtn: document.getElementById("reader-location-btn"),
     readerHeadline: document.getElementById("reader-headline"),
     readerSummary: document.getElementById("reader-summary"),
-    readerFigure: document.getElementById("reader-figure"),
     readerVisual: document.getElementById("reader-visual"),
     readerProse: document.getElementById("reader-prose"),
-    readerLocationBox: document.getElementById("reader-location-box"),
-    readerLocationName: document.getElementById("reader-location-name"),
-    readerOpenGuideBtn: document.getElementById("reader-open-guide-btn"),
-    readerAdminControls: document.getElementById("reader-admin-controls"),
+    readerSourceLink: document.getElementById("reader-source-link"),
+    readerSourceLabel: document.getElementById("reader-source-label"),
+    readerAdminActions: document.getElementById("reader-admin-actions"),
     readerEditBtn: document.getElementById("reader-edit-btn"),
     readerDeleteBtn: document.getElementById("reader-delete-btn"),
 
-    loginModalBackdrop: document.getElementById("login-modal-backdrop"),
+    // Lookup Modal
+    lookupModal: document.getElementById("lookup-modal"),
+    lookupCloseBtn: document.getElementById("lookup-close-btn"),
+    lookupDropzone: document.getElementById("lookup-dropzone"),
+    lookupFileInput: document.getElementById("lookup-file-input"),
+    lookupCameraInput: document.getElementById("lookup-camera-input"),
+    lookupIdle: document.getElementById("lookup-idle"),
+    lookupPreviewWrap: document.getElementById("lookup-preview-wrap"),
+    lookupPreviewImg: document.getElementById("lookup-preview-img"),
+    lookupPreviewMeta: document.getElementById("lookup-preview-meta"),
+    lookupBrowseBtn: document.getElementById("lookup-browse-btn"),
+    lookupCameraBtn: document.getElementById("lookup-camera-btn"),
+    lookupClearBtn: document.getElementById("lookup-clear-btn"),
+    geminiApiInput: document.getElementById("gemini-api-input"),
+    saveGeminiBtn: document.getElementById("save-gemini-btn"),
+    geminiModeStatus: document.getElementById("gemini-mode-status"),
+    lookupPresetsGrid: document.getElementById("lookup-presets-grid"),
+    lookupDossierPane: document.getElementById("lookup-dossier-pane"),
+
+    // Login Modal
+    loginModal: document.getElementById("login-modal"),
     loginCloseBtn: document.getElementById("login-close-btn"),
     loginCancelBtn: document.getElementById("login-cancel-btn"),
-    adminLoginForm: document.getElementById("admin-login-form"),
-    adminPasscodeInput: document.getElementById("admin-passcode-input"),
+    loginForm: document.getElementById("login-form"),
+    passcodeInput: document.getElementById("passcode-input"),
     loginError: document.getElementById("login-error"),
 
-    deskBackdrop: document.getElementById("desk-backdrop"),
-    deskLogoutBtn: document.getElementById("desk-logout-btn"),
-    deskCloseBtn: document.getElementById("desk-close-btn"),
-    deskTabs: document.querySelectorAll(".desk-tab"),
-    deskArticlesPanel: document.getElementById("desk-articles-panel"),
-    deskLocationsPanel: document.getElementById("desk-locations-panel"),
+    // Publisher / Importer Modal
+    publisherModal: document.getElementById("publisher-modal"),
+    publisherTitle: document.getElementById("publisher-title"),
+    publisherCloseBtn: document.getElementById("publisher-close-btn"),
+    pubTabs: document.querySelectorAll(".pub-tab"),
+    composeForm: document.getElementById("compose-form"),
+    composeEditId: document.getElementById("compose-edit-id"),
+    compHeadline: document.getElementById("comp-headline"),
+    compCategory: document.getElementById("comp-category"),
+    compDept: document.getElementById("comp-dept"),
+    compLocation: document.getElementById("comp-location"),
+    compRef: document.getElementById("comp-ref"),
+    compDate: document.getElementById("comp-date"),
+    compSummary: document.getElementById("comp-summary"),
+    compBody: document.getElementById("comp-body"),
+    compSourceUrl: document.getElementById("comp-source-url"),
+    compImageUrl: document.getElementById("comp-image-url"),
+    compImageFile: document.getElementById("comp-image-file"),
+    compImagePreviewWrap: document.getElementById("comp-image-preview-wrap"),
+    compImagePreview: document.getElementById("comp-image-preview"),
+    compRemoveImageBtn: document.getElementById("comp-remove-image-btn"),
+    compUrgent: document.getElementById("comp-urgent"),
+    composeError: document.getElementById("compose-error"),
+    composeCancelBtn: document.getElementById("compose-cancel-btn"),
+    composeSubmitBtn: document.getElementById("compose-submit-btn"),
 
-    articleEditorForm: document.getElementById("article-editor-form"),
-    editArticleId: document.getElementById("edit-article-id"),
-    artHeadline: document.getElementById("art-headline"),
-    artCategory: document.getElementById("art-category"),
-    artFormat: document.getElementById("art-format"),
-    artSource: document.getElementById("art-source"),
-    artNoticeId: document.getElementById("art-notice-id"),
-    artDate: document.getElementById("art-date"),
-    artLocation: document.getElementById("art-location"),
-    artSummary: document.getElementById("art-summary"),
-    artBody: document.getElementById("art-body"),
-    artPhoto: document.getElementById("art-photo"),
-    artPhotoPreviewWrap: document.getElementById("art-photo-preview-wrap"),
-    artPhotoPreview: document.getElementById("art-photo-preview"),
-    artPhotoRemoveBtn: document.getElementById("art-photo-remove-btn"),
-    artUrgent: document.getElementById("art-urgent"),
-    artPinned: document.getElementById("art-pinned"),
-    artFormError: document.getElementById("art-form-error"),
-    artResetFormBtn: document.getElementById("art-reset-form-btn"),
-    artSubmitBtn: document.getElementById("art-submit-btn"),
-    deskClearSamplesBtn: document.getElementById("desk-clear-samples-btn"),
-    deskRestoreSamplesBtn: document.getElementById("desk-restore-samples-btn"),
-    deskArticlesList: document.getElementById("desk-articles-list"),
-
-    locationEditorForm: document.getElementById("location-editor-form"),
-    editLocationId: document.getElementById("edit-location-id"),
-    locName: document.getElementById("loc-name"),
-    locZone: document.getElementById("loc-zone"),
-    locBlock: document.getElementById("loc-block"),
-    locFacilities: document.getElementById("loc-facilities"),
-    locHours: document.getElementById("loc-hours"),
-    locPlate: document.getElementById("loc-plate"),
-    locVerifiedBy: document.getElementById("loc-verified-by"),
-    locFormError: document.getElementById("loc-form-error"),
-    locResetFormBtn: document.getElementById("loc-reset-form-btn"),
-    locSubmitBtn: document.getElementById("loc-submit-btn"),
-    deskLocationsList: document.getElementById("desk-locations-list"),
+    importForm: document.getElementById("import-form"),
+    impUrl: document.getElementById("imp-url"),
+    impCategory: document.getElementById("imp-category"),
+    impLocation: document.getElementById("imp-location"),
+    impCaption: document.getElementById("imp-caption"),
+    impImageUrl: document.getElementById("imp-image-url"),
+    impUrgent: document.getElementById("imp-urgent"),
+    importError: document.getElementById("import-error"),
+    importCancelBtn: document.getElementById("import-cancel-btn"),
 
     toast: document.getElementById("toast")
   };
 
   /* ------------------------------------------------------------------------
-     Utilities
+     Helpers
      ------------------------------------------------------------------------ */
-  function escapeHTML(value) {
+  function escapeHTML(val) {
     const div = document.createElement("div");
-    div.textContent = value == null ? "" : String(value);
+    div.textContent = val == null ? "" : String(val);
     return div.innerHTML;
   }
 
   let toastTimer = null;
-  function showToast(msg) {
-    el.toast.textContent = msg;
+  function showToast(message) {
+    el.toast.textContent = message;
     el.toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
@@ -306,19 +281,22 @@
     el.liveDate.dateTime = now.toISOString().split("T")[0];
   }
 
-  function getArticleVisualHTML(article) {
-    if (article.photoDataUrl) {
-      return `<img src="${article.photoDataUrl}" alt="${escapeHTML(article.headline)}" />`;
-    }
-    const loc = state.locations.find((l) => l.id === article.locationId);
-    const plate = article.plate || (loc && loc.plate) || "academic";
-    return renderVectorPlate(plate, article.headline);
+  function getPlaceById(id) {
+    return Store.CAMPUS_PLACES.find((p) => p.id === id) || Store.CAMPUS_PLACES[0];
   }
 
-  function compressImage(file, maxWidth = 960) {
+  function getPostVisualHTML(post) {
+    if (post.imageUrl) {
+      return `<img src="${escapeHTML(post.imageUrl)}" alt="${escapeHTML(post.headline)}" />`;
+    }
+    const place = getPlaceById(post.locationId);
+    return getPlacePlateSVG(place.plate, post.headline);
+  }
+
+  function compressFileToDataUrl(file, maxWidth = 960) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onerror = () => reject(new Error("File read failed"));
+      reader.onerror = () => reject(new Error("Could not read file"));
       reader.onload = () => {
         const img = new Image();
         img.onerror = () => reject(new Error("Invalid image"));
@@ -337,470 +315,334 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     Admin Auth & UI Sync
-     ------------------------------------------------------------------------ */
-  function syncAdminUI() {
-    el.accessModeBadge.textContent = state.isAdmin ? "Editor Mode" : "Read-Only Mode";
-    el.accessModeBadge.classList.toggle("is-admin", state.isAdmin);
-    el.openDeskBtn.hidden = !state.isAdmin;
-    el.adminToolbarBanner.hidden = !state.isAdmin || state.viewMode !== "feed";
-    el.headerAdminBtn.textContent = state.isAdmin ? "Log out" : "Editor / Admin Login";
-    el.footerAdminBtn.textContent = state.isAdmin ? "Open Editorial Desk" : "Editor / Admin Login";
-    el.publishingStatusText.textContent = state.isAdmin ? "Editorial Desk Unlocked" : "Verified Editors Only";
-    el.activeNoticesCount.textContent = String(state.articles.length);
-    el.verifiedSpotsCount.textContent = `${state.locations.length} Verified Spaces`;
+  function anyModalOpen() {
+    return (
+      !el.readerModal.hidden ||
+      !el.lookupModal.hidden ||
+      !el.loginModal.hidden ||
+      !el.publisherModal.hidden
+    );
   }
 
-  function openLoginModal() {
-    if (state.isAdmin) {
-      openEditorialDesk();
-      return;
-    }
-    el.loginError.hidden = true;
-    el.adminLoginForm.reset();
-    el.loginModalBackdrop.hidden = false;
-    el.adminPasscodeInput.focus();
-  }
-
-  function closeLoginModal() {
-    el.loginModalBackdrop.hidden = true;
-  }
-
-  function logoutAdmin() {
-    state.isAdmin = false;
-    Store.setAdminLoggedIn(false);
-    closeEditorialDesk();
-    syncAdminUI();
-    renderFeed();
-    showToast("Returned to Read-Only Mode.");
+  function syncBodyScroll() {
+    document.body.style.overflow = anyModalOpen() ? "hidden" : "";
   }
 
   /* ------------------------------------------------------------------------
-     Feed Rendering (Spotlight Strip + Varied Bento Cards)
+     Sync Admin & Demo Mode UI
      ------------------------------------------------------------------------ */
-  function getFilteredArticles() {
-    const q = state.filterQuery.trim().toLowerCase();
-    return state.articles.filter((a) => {
-      const catMatch = state.activeSection === "All Updates" || a.category === state.activeSection;
-      if (!catMatch) return false;
-      if (!q) return true;
-      const hay = `${a.headline} ${a.summary} ${a.source} ${a.noticeId || ""} ${a.category} ${a.body.join(" ")}`.toLowerCase();
-      return hay.includes(q);
-    });
+  function syncAdminStateUI() {
+    el.editorialControlBar.hidden = !state.isAdmin;
+    el.accessPill.textContent = state.isAdmin ? "Editor Mode Active" : "Read-Only View";
+    el.accessPill.classList.toggle("is-admin", state.isAdmin);
+    el.topAdminBtn.textContent = state.isAdmin ? "Log Out (Editor)" : "Admin / Faculty Editor Login";
+    el.footerAdminBtn.textContent = state.isAdmin ? "Publish / Manage" : "Admin Login";
   }
 
-  function buildCardBadges(article) {
-    const urgent = article.urgent ? `<span class="urgent-stamp">Urgent Circular</span>` : "";
-    const sample = article.isSample ? `<span class="sample-stamp">Sample Template</span>` : "";
-    return `
-      <span class="mono-pill">${escapeHTML(article.category)}</span>
-      ${urgent}
-      ${sample}
-    `;
-  }
-
-  function buildAdminInlineActions(article) {
-    if (!state.isAdmin) return "";
-    return `
-      <span class="card-actions-inline">
-        <button type="button" class="text-btn" data-edit-article="${escapeHTML(article.id)}">Edit</button>
-        <button type="button" class="text-btn" data-delete-article="${escapeHTML(article.id)}">Delete</button>
-      </span>
-    `;
-  }
-
-  function renderSpotlightStrip(filtered) {
-    const spotlight =
-      filtered.find((a) => a.pinned) ||
-      filtered[0] ||
-      null;
-
-    const urgentItems = state.articles.filter((a) => a.urgent).slice(0, 3);
-
-    if (!spotlight && !urgentItems.length) {
-      el.spotlightStrip.innerHTML = "";
-      return;
-    }
-
-    const pinboardHTML = spotlight
-      ? `
-        <article class="pinboard-card">
-          <div>
-            <div class="pinboard-kicker-row">
-              <span class="mono-pill mono-pill-maroon">PINBOARD DISPATCH</span>
-              ${buildCardBadges(spotlight)}
-            </div>
-            <h2 class="pinboard-headline" data-open-article="${escapeHTML(spotlight.id)}" tabindex="0" role="button">
-              ${escapeHTML(spotlight.headline)}
-            </h2>
-            <p class="pinboard-summary">${escapeHTML(spotlight.summary || spotlight.body[0] || "")}</p>
-            <div class="pinboard-footer">
-              <span class="mono-label">${escapeHTML(spotlight.source)} • ${escapeHTML(spotlight.dateLabel)}</span>
-              <div class="card-actions-inline">
-                ${buildAdminInlineActions(spotlight)}
-                <button type="button" class="text-btn" data-open-article="${escapeHTML(spotlight.id)}">Read Dispatch &rarr;</button>
-              </div>
-            </div>
-          </div>
-          <div class="pinboard-visual" data-open-article="${escapeHTML(spotlight.id)}">
-            ${getArticleVisualHTML(spotlight)}
-          </div>
-        </article>
-      `
-      : `<div></div>`;
-
-    const urgentHTML = `
-      <aside class="circulars-bento-tile" aria-label="Urgent Campus Circulars">
-        <div>
-          <div class="tile-head">
-            <h3>Urgent Circulars</h3>
-            <span class="urgent-stamp">${urgentItems.length} Active</span>
-          </div>
-          <ul class="urgent-list">
-            ${
-              urgentItems.length
-                ? urgentItems
-                    .map(
-                      (u) => `
-                  <li>
-                    <button type="button" class="urgent-list-btn" data-open-article="${escapeHTML(u.id)}">
-                      <span class="mono-label">${escapeHTML(u.noticeId || u.category)} • ${escapeHTML(u.dateLabel)}</span>
-                      <strong>${escapeHTML(u.headline)}</strong>
-                      <span class="mono-label">${escapeHTML(u.source)}</span>
-                    </button>
-                  </li>
-                `
-                    )
-                    .join("")
-                : `<li class="mono-label">No urgent circulars currently flagged.</li>`
-            }
-          </ul>
-        </div>
-        <p class="tile-footnote">
-          Official circulars marked urgent appear here with ochre priority framing.
-        </p>
-      </aside>
-    `;
-
-    el.spotlightStrip.innerHTML = pinboardHTML + urgentHTML;
-    return spotlight ? spotlight.id : null;
-  }
-
-  function renderVariedCard(article) {
-    const format = article.format || "slip";
-
-    if (format === "feature") {
-      return `
-        <article class="card-feature">
-          <div>
-            <div class="card-badges">${buildCardBadges(article)}</div>
-            <h3 class="card-title" data-open-article="${escapeHTML(article.id)}" tabindex="0" role="button">${escapeHTML(article.headline)}</h3>
-            <p class="card-summary">${escapeHTML(article.summary || article.body[0] || "")}</p>
-            <div class="card-meta-footer">
-              <span class="mono-label">${escapeHTML(article.source)} • ${escapeHTML(article.dateLabel)}</span>
-              <div class="card-actions-inline">
-                ${buildAdminInlineActions(article)}
-                <button type="button" class="text-btn" data-open-article="${escapeHTML(article.id)}">Open &rarr;</button>
-              </div>
-            </div>
-          </div>
-          <div class="card-feature-visual" data-open-article="${escapeHTML(article.id)}">
-            ${getArticleVisualHTML(article)}
-          </div>
-        </article>
-      `;
-    }
-
-    if (format === "visual") {
-      return `
-        <article class="card-visual">
-          <div class="card-visual-media" data-open-article="${escapeHTML(article.id)}">
-            ${getArticleVisualHTML(article)}
-          </div>
-          <div class="card-visual-body">
-            <div class="card-badges">${buildCardBadges(article)}</div>
-            <h3 class="card-title" data-open-article="${escapeHTML(article.id)}" tabindex="0" role="button">${escapeHTML(article.headline)}</h3>
-            <p class="card-summary">${escapeHTML(article.summary || article.body[0] || "")}</p>
-            <div class="card-meta-footer">
-              <span class="mono-label">${escapeHTML(article.source)} • ${escapeHTML(article.dateLabel)}</span>
-              <div class="card-actions-inline">
-                ${buildAdminInlineActions(article)}
-                <button type="button" class="text-btn" data-open-article="${escapeHTML(article.id)}">Read &rarr;</button>
-              </div>
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    // Default: Stamped Notice Slip Card ("slip")
-    return `
-      <article class="card-slip ${article.urgent ? "is-urgent-slip" : ""}">
-        <div>
-          <div class="slip-top-stamp">
-            <span class="mono-label">${escapeHTML(article.noticeId || "NOTICE SLIP")}</span>
-            <span class="mono-label">${escapeHTML(article.dateLabel)}</span>
-          </div>
-          <div class="card-badges">${buildCardBadges(article)}</div>
-          <h3 class="card-title" data-open-article="${escapeHTML(article.id)}" tabindex="0" role="button">${escapeHTML(article.headline)}</h3>
-          <p class="card-summary">${escapeHTML(article.summary || article.body[0] || "")}</p>
-        </div>
-        <div class="card-meta-footer">
-          <span class="mono-label">${escapeHTML(article.source)}</span>
-          <div class="card-actions-inline">
-            ${buildAdminInlineActions(article)}
-            <button type="button" class="text-btn" data-open-article="${escapeHTML(article.id)}">Read Slip &rarr;</button>
-          </div>
-        </div>
-      </article>
-    `;
-  }
-
-  function renderFeed() {
-    const isLens = state.viewMode === "lens";
-    el.dispatchFeedView.hidden = isLens;
-    el.campusLensView.hidden = !isLens;
-    el.navLensBtn.setAttribute("aria-pressed", String(isLens));
-    el.adminToolbarBanner.hidden = !state.isAdmin || isLens;
-
-    el.sectionTabs.forEach((btn) => {
-      const active = !isLens && btn.dataset.section === state.activeSection;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-
-    if (isLens) {
-      renderVerifiedZones();
-      renderVerifiedGuideSheet();
-      return;
-    }
-
-    const filtered = getFilteredArticles();
-    const spotlightId = renderSpotlightStrip(filtered);
-    const remaining = filtered.filter((a) => a.id !== spotlightId);
-
-    el.feedHeading.textContent =
-      state.activeSection === "All Updates" ? "Campus Bento & Notice Slips" : state.activeSection;
-    el.feedCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "entry" : "entries"}`;
-
-    if (!filtered.length) {
-      el.bentoFeedGrid.innerHTML = `
-        <div class="empty-feed-box">
-          <h3>No matching dispatches</h3>
-          <p class="card-summary">Try another section pill or clear your filter text.</p>
-          <button type="button" class="btn-secondary" id="reset-empty-btn">Show All Updates</button>
-        </div>
-      `;
-      const resetBtn = document.getElementById("reset-empty-btn");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          state.activeSection = "All Updates";
-          state.filterQuery = "";
-          el.filterInput.value = "";
-          el.clearFilterBtn.hidden = true;
-          renderFeed();
-        });
-      }
-      return;
-    }
-
-    const cardsToRender = remaining.length ? remaining : filtered;
-    el.bentoFeedGrid.innerHTML = cardsToRender.map(renderVariedCard).join("");
+  function syncDemoBadgeUI() {
+    el.demoModeToggleBtn.setAttribute("aria-pressed", String(state.demoBadgeVisible));
+    el.demoModeLabel.textContent = state.demoBadgeVisible
+      ? "Prototype Demo Mode: On"
+      : "Prototype Demo Mode: Hidden";
   }
 
   /* ------------------------------------------------------------------------
-     Reader Slide-Over Sheet
+     Render Category Tabs (with Live Badge Counts) & Main Feed
      ------------------------------------------------------------------------ */
-  function openReaderSheet(id) {
-    const article = state.articles.find((a) => a.id === id);
-    if (!article) return;
-
-    state.activeReaderArticleId = id;
-    el.readerCategory.textContent = article.category;
-    el.readerUrgent.hidden = !article.urgent;
-    el.readerSample.hidden = !article.isSample;
-    el.readerSource.textContent = article.source;
-    el.readerNoticeId.textContent = article.noticeId || "DISPATCH";
-    el.readerDate.textContent = article.dateLabel;
-    el.readerHeadline.textContent = article.headline;
-    el.readerSummary.textContent = article.summary || "";
-    el.readerSummary.hidden = !article.summary;
-    el.readerVisual.innerHTML = getArticleVisualHTML(article);
-    el.readerProse.innerHTML = article.body.map((p) => `<p>${escapeHTML(p)}</p>`).join("");
-
-    const loc = state.locations.find((l) => l.id === article.locationId);
-    if (loc) {
-      el.readerLocationBox.hidden = false;
-      el.readerLocationName.textContent = loc.name;
-      el.readerOpenGuideBtn.dataset.locationId = loc.id;
-    } else {
-      el.readerLocationBox.hidden = true;
-    }
-
-    el.readerAdminControls.hidden = !state.isAdmin;
-    el.readerBackdrop.hidden = false;
-    document.body.style.overflow = "hidden";
-    el.readerCloseBtn.focus();
-  }
-
-  function closeReaderSheet() {
-    el.readerBackdrop.hidden = true;
-    state.activeReaderArticleId = null;
-    if (el.deskBackdrop.hidden && el.loginModalBackdrop.hidden) {
-      document.body.style.overflow = "";
-    }
-  }
-
-  async function copyDispatchLink() {
-    if (!state.activeReaderArticleId) return;
-    const url = `${window.location.href.split("#")[0]}#dispatch=${encodeURIComponent(state.activeReaderArticleId)}`;
-    window.history.replaceState(null, "", `#dispatch=${encodeURIComponent(state.activeReaderArticleId)}`);
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast("Dispatch link copied to clipboard.");
-    } catch {
-      showToast("URL updated with dispatch link.");
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     Campus Lens ("Snap & Explore Campus" + Verified Campus Guide)
-     ------------------------------------------------------------------------ */
-  function openCampusLens(locationId) {
-    state.viewMode = "lens";
-    if (locationId && state.locations.some((l) => l.id === locationId)) {
-      state.selectedLocationId = locationId;
-      const loc = state.locations.find((l) => l.id === locationId);
-      state.lensMatchNote = `Viewing verified directory entry for ${loc.name}`;
-    }
-    renderFeed();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function renderVerifiedZones() {
-    el.verifiedZonesGrid.innerHTML = state.locations
-      .map((loc) => {
-        const selected = loc.id === state.selectedLocationId;
+  function renderCategoryTabs() {
+    const allTabs = ["All Updates", ...Store.CATEGORIES];
+    el.categoryTabs.innerHTML = allTabs
+      .map((cat) => {
+        const count =
+          cat === "All Updates"
+            ? state.posts.length
+            : state.posts.filter((p) => p.category === cat).length;
+        const active = state.activeCategory === cat;
         return `
-          <button type="button" class="zone-card-btn ${selected ? "is-selected" : ""}" data-select-zone="${escapeHTML(loc.id)}">
-            <div class="zone-thumb">${renderVectorPlate(loc.plate, loc.name)}</div>
-            <div>
-              <strong>${escapeHTML(loc.name)}</strong>
-              <span>${escapeHTML(loc.zone)}</span>
-            </div>
+          <button type="button" class="cat-tab-btn ${active ? "is-active" : ""}" data-category="${escapeHTML(cat)}" role="tab" aria-selected="${active}">
+            <span>${escapeHTML(cat)}</span>
+            <span class="tab-count">${count}</span>
           </button>
         `;
       })
       .join("");
   }
 
-  function renderVerifiedGuideSheet() {
-    const loc = state.locations.find((l) => l.id === state.selectedLocationId) || state.locations[0];
-    if (!loc) return;
+  function getFilteredPosts() {
+    const q = state.searchQuery.trim().toLowerCase();
+    return state.posts.filter((p) => {
+      const catOk = state.activeCategory === "All Updates" || p.category === state.activeCategory;
+      if (!catOk) return false;
+      if (!q) return true;
+      const place = getPlaceById(p.locationId);
+      const hay = `${p.headline} ${p.summary} ${p.department} ${p.refId} ${p.category} ${place.name} ${p.body.join(" ")}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
 
-    const options = state.locations
-      .map((l) => `<option value="${escapeHTML(l.id)}" ${l.id === loc.id ? "selected" : ""}>${escapeHTML(l.name)}</option>`)
+  function renderFeed() {
+    renderCategoryTabs();
+    const filtered = getFilteredPosts();
+    const hasFilter = state.activeCategory !== "All Updates" || state.searchQuery.trim().length > 0;
+
+    el.feedSectionTitle.textContent =
+      state.activeCategory === "All Updates" ? "All Campus Updates" : state.activeCategory;
+    el.feedStatusNote.textContent = `${filtered.length} ${filtered.length === 1 ? "notice" : "notices"}${state.searchQuery.trim() ? ` matching "${state.searchQuery.trim()}"` : ""}`;
+    el.resetFiltersBtn.hidden = !hasFilter;
+
+    if (!filtered.length) {
+      el.feedList.innerHTML = `
+        <div class="empty-feed-state">
+          <h3>No matching notices found</h3>
+          <p>Try clearing the search query or switching back to All Updates.</p>
+          <button type="button" class="btn-secondary" id="inline-clear-filters-btn">Show All Updates</button>
+        </div>
+      `;
+      const btn = document.getElementById("inline-clear-filters-btn");
+      if (btn) btn.addEventListener("click", clearFilters);
+      return;
+    }
+
+    el.feedList.innerHTML = filtered
+      .map((post) => {
+        const place = getPlaceById(post.locationId);
+        const urgentBadge = post.urgent ? `<span class="urgent-badge">Urgent Circular</span>` : "";
+        const demoBadge = post.isDemo && state.demoBadgeVisible ? `<span class="demo-tag">Demo Entry</span>` : "";
+        const adminBtns = state.isAdmin
+          ? `
+            <button type="button" class="link-btn" data-edit-post="${escapeHTML(post.id)}">Edit</button>
+            <button type="button" class="link-btn" data-delete-post="${escapeHTML(post.id)}">Delete</button>
+          `
+          : "";
+
+        return `
+          <article class="feed-row">
+            <div class="row-top-meta">
+              <div class="row-tags">
+                <span class="cat-badge">${escapeHTML(post.category)}</span>
+                ${urgentBadge}
+                ${demoBadge}
+              </div>
+              <div class="row-dept-date">
+                <strong>${escapeHTML(post.department)}</strong> • ${escapeHTML(post.date)} • <span class="mono-text">${escapeHTML(post.refId)}</span>
+              </div>
+            </div>
+
+            <h3 class="row-headline" data-open-post="${escapeHTML(post.id)}" tabindex="0" role="button">
+              ${escapeHTML(post.headline)}
+            </h3>
+
+            <p class="row-summary">${escapeHTML(post.summary)}</p>
+
+            <div class="row-footer">
+              <button type="button" class="row-location-pill" data-open-place="${escapeHTML(place.id)}" title="Inspect ${escapeHTML(place.name)} in Visual Directory">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>${escapeHTML(place.name)}</span>
+              </button>
+
+              <div class="row-actions">
+                ${adminBtns}
+                <button type="button" class="read-notice-btn" data-open-post="${escapeHTML(post.id)}">Read Full Notice &rarr;</button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
       .join("");
+  }
 
-    const taggedUpdates = state.articles.filter((a) => a.locationId === loc.id);
+  function clearFilters() {
+    state.activeCategory = "All Updates";
+    state.searchQuery = "";
+    el.searchInput.value = "";
+    el.clearSearchBtn.hidden = true;
+    renderFeed();
+  }
 
-    el.verifiedGuideSheet.innerHTML = `
-      <div class="guide-match-row">
-        <span><strong>Directory Match:</strong> ${escapeHTML(state.lensMatchNote)}</span>
-        <label>
-          <span class="sr-only">Switch campus zone</span>
-          <select id="guide-zone-select" aria-label="Switch verified campus zone">${options}</select>
-        </label>
-      </div>
+  /* ------------------------------------------------------------------------
+     Sidebar Quick-Widget & Campus Photo Lookup Modal
+     ------------------------------------------------------------------------ */
+  function renderSidebarPresets() {
+    el.sidebarPresetsGrid.innerHTML = Store.CAMPUS_PLACES.map(
+      (place) => `
+      <button type="button" class="sidebar-preset-btn" data-open-place="${escapeHTML(place.id)}">
+        ${escapeHTML(place.name)}
+        <span>${escapeHTML(place.blockCode)}</span>
+      </button>
+    `
+    ).join("");
+  }
 
-      <div class="guide-head">
-        <div class="guide-plate-box">${renderVectorPlate(loc.plate, loc.name)}</div>
-        <div>
-          <span class="mono-pill">${escapeHTML(loc.zone)}</span>
-          <h3 class="guide-place-name">${escapeHTML(loc.name)}</h3>
-          <span class="mono-label">${escapeHTML(loc.verifiedBy || "Verified Campus Space")}</span>
+  function renderLookupPresets() {
+    el.lookupPresetsGrid.innerHTML = Store.CAMPUS_PLACES.map((place) => {
+      const active = place.id === state.selectedPlaceId;
+      return `
+        <button type="button" class="preset-thumb-btn ${active ? "is-active" : ""}" data-select-place="${escapeHTML(place.id)}">
+          <div class="preset-thumb-svg">${getPlacePlateSVG(place.plate, place.name)}</div>
+          <div>
+            <strong>${escapeHTML(place.name)}</strong>
+            <span>${escapeHTML(place.blockCode)}</span>
+          </div>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderPlaceDossier() {
+    const place = getPlaceById(state.selectedPlaceId);
+    const linkedPosts = state.posts.filter((p) => p.locationId === place.id);
+    const optionsHTML = Store.CAMPUS_PLACES.map(
+      (p) => `<option value="${escapeHTML(p.id)}" ${p.id === place.id ? "selected" : ""}>${escapeHTML(p.name)}</option>`
+    ).join("");
+
+    el.lookupDossierPane.innerHTML = `
+      <div class="dossier-card">
+        <div class="dossier-match-strip">
+          <span><strong>Match:</strong> ${escapeHTML(state.lookupMatchNote)}</span>
+          <label>
+            <span class="sr-only">Switch campus landmark</span>
+            <select id="dossier-place-select" aria-label="Switch campus landmark">${optionsHTML}</select>
+          </label>
         </div>
-      </div>
 
-      <div class="guide-blocks-stack">
-        <div class="guide-info-box">
-          <h4>Block / Floor Info</h4>
-          <p>${escapeHTML(loc.blockFloor)}</p>
+        <div class="dossier-head">
+          <div class="dossier-plate">${getPlacePlateSVG(place.plate, place.name)}</div>
+          <div>
+            <span class="mono-badge">${escapeHTML(place.blockCode)}</span>
+            <h3>${escapeHTML(place.name)}</h3>
+            <p class="mono-text">${escapeHTML(place.shortDesc)}</p>
+          </div>
         </div>
 
-        <div class="guide-info-box">
-          <h4>Departments &amp; Facilities</h4>
-          <ul>
-            ${loc.facilities.map((f) => `<li>${escapeHTML(f)}</li>`).join("")}
-          </ul>
-        </div>
+        <div class="dossier-blocks">
+          <div class="dossier-block">
+            <h4>Departments, Labs &amp; Facilities Housed Inside</h4>
+            <ul>
+              ${place.facilities.map((f) => `<li>${escapeHTML(f)}</li>`).join("")}
+            </ul>
+          </div>
 
-        <div class="guide-info-box">
-          <h4>Open Hours</h4>
-          <p>${escapeHTML(loc.openHours)}</p>
-        </div>
+          <div class="dossier-block">
+            <h4>Operating Hours &amp; Access Rules</h4>
+            <p><strong>Hours:</strong> ${escapeHTML(place.hours)}</p>
+            <p style="margin-top: 5px;"><strong>Access:</strong> ${escapeHTML(place.accessRules)}</p>
+          </div>
 
-        <div class="guide-info-box">
-          <h4>Recent Official Updates Tagged Here (${taggedUpdates.length})</h4>
-          ${
-            taggedUpdates.length
-              ? `<ul>${taggedUpdates
-                  .map(
-                    (a) =>
-                      `<li><button type="button" class="text-btn" data-open-article="${escapeHTML(a.id)}">${escapeHTML(a.headline)}</button> <span class="mono-label">(${escapeHTML(a.dateLabel)})</span></li>`
-                  )
-                  .join("")}</ul>`
-              : `<p>No recent updates tagged to this space.</p>`
-          }
+          <div class="dossier-block">
+            <h4>Live Linked Updates (${linkedPosts.length})</h4>
+            ${
+              linkedPosts.length
+                ? `<ul>${linkedPosts
+                    .map(
+                      (p) =>
+                        `<li><button type="button" class="link-btn" data-jump-post="${escapeHTML(p.id)}">${escapeHTML(p.headline)}</button> <span class="mono-text">(${escapeHTML(p.date)})</span></li>`
+                    )
+                    .join("")}</ul>`
+                : `<p>No active notices currently tagged to ${escapeHTML(place.name)}.</p>`
+            }
+          </div>
         </div>
       </div>
     `;
 
-    const selectEl = document.getElementById("guide-zone-select");
-    if (selectEl) {
-      selectEl.addEventListener("change", (e) => {
-        state.selectedLocationId = e.target.value;
-        const chosen = state.locations.find((l) => l.id === state.selectedLocationId);
-        state.lensMatchNote = `Selected ${chosen ? chosen.name : "campus space"} from directory`;
-        renderVerifiedZones();
-        renderVerifiedGuideSheet();
+    const select = document.getElementById("dossier-place-select");
+    if (select) {
+      select.addEventListener("change", (e) => {
+        state.selectedPlaceId = e.target.value;
+        const chosen = getPlaceById(state.selectedPlaceId);
+        state.lookupMatchNote = `Selected ${chosen.name} manually`;
+        renderLookupPresets();
+        renderPlaceDossier();
       });
     }
   }
 
-  function matchLocalDirectory(file) {
-    const nameLower = (file.name || "").toLowerCase();
-    for (const loc of state.locations) {
-      if ((loc.keywords || []).some((kw) => nameLower.includes(kw))) {
-        return {
-          locationId: loc.id,
-          note: `Matched "${loc.name}" from image filename cues — confirm via dropdown if needed`
-        };
-      }
+  function openLookupModal(placeId) {
+    if (placeId) {
+      state.selectedPlaceId = getPlaceById(placeId).id;
+      const chosen = getPlaceById(state.selectedPlaceId);
+      state.lookupMatchNote = `Opened verified dossier for ${chosen.name}`;
     }
-    return {
-      locationId: state.selectedLocationId,
-      note: "Photo attached — select the matching verified campus zone from the directory"
-    };
+    renderLookupPresets();
+    renderPlaceDossier();
+    el.lookupModal.hidden = false;
+    syncBodyScroll();
   }
 
-  async function matchWithGeminiVision(apiKey, base64Data) {
-    const directoryList = state.locations
-      .map((l) => `${l.id}: ${l.name} (${l.zone})`)
-      .join("\n");
+  function closeLookupModal() {
+    el.lookupModal.hidden = true;
+    syncBodyScroll();
+  }
 
+  function smartLocalMatcher(file, dataUrl) {
+    return new Promise((resolve) => {
+      const nameLower = (file.name || "").toLowerCase();
+      for (const place of Store.CAMPUS_PLACES) {
+        if (place.keywords.some((kw) => nameLower.includes(kw))) {
+          resolve({
+            placeId: place.id,
+            note: `Local matcher identified "${place.name}" from filename (${file.name})`
+          });
+          return;
+        }
+      }
+
+      // Lightweight visual brightness/hue heuristic for generic camera names (e.g. IMG_1024.jpg)
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 24;
+        canvas.height = 24;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, 24, 24);
+        const pixels = ctx.getImageData(0, 0, 24, 24).data;
+        let r = 0, g = 0, b = 0;
+        const n = pixels.length / 4;
+        for (let i = 0; i < pixels.length; i += 4) {
+          r += pixels[i];
+          g += pixels[i + 1];
+          b += pixels[i + 2];
+        }
+        r /= n; g /= n; b /= n;
+        const lum = (r + g + b) / 3;
+
+        let guessId = "main-academic-block";
+        if (g > r + 8 && g > b) guessId = "sports-complex";
+        else if (lum < 85) guessId = "main-auditorium";
+        else if (b > r && lum > 110) guessId = "ece-robotics-labs";
+        else if (r > b + 16 && lum > 130) guessId = "campus-cafeteria";
+        else if (lum > 165) guessId = "central-library";
+
+        const chosen = getPlaceById(guessId);
+        resolve({
+          placeId: chosen.id,
+          note: `Local fallback matched "${chosen.name}" (use dropdown to switch if needed)`
+        });
+      };
+      img.onerror = () => {
+        resolve({
+          placeId: "main-academic-block",
+          note: "Local fallback loaded Main Academic Block"
+        });
+      };
+      img.src = dataUrl;
+    });
+  }
+
+  async function callGeminiVision(apiKey, base64Data) {
+    const placeList = Store.CAMPUS_PLACES.map((p) => `${p.id}: ${p.name} (${p.blockCode})`).join("\n");
     const prompt = [
-      "You are assisting with a campus facility directory for Amrita Vishwa Vidyapeetham, Chennai Campus.",
-      "Identify ONLY visible architectural, classroom, laboratory, library, dining, sports, hostel, or bus-bay features in the image.",
-      "Match the image strictly to ONE locationId from this admin-verified directory:",
-      directoryList,
-      "Do NOT guess or fabricate room numbers, schedules, history, or facts not visible.",
-      'Respond ONLY with valid JSON: {"locationId": "<id>", "reason": "<brief 8-12 word description of visible features>"}'
+      "Identify ONLY visible architectural, classroom, laboratory, library, cafeteria, or sports ground features in this campus photo.",
+      "Map it strictly to ONE placeId from this verified Amrita Chennai directory:",
+      placeList,
+      'Respond ONLY with JSON: {"placeId": "<id>", "reason": "<short visual cue>"}'
     ].join("\n");
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(endpoint, {
+    const url = `${GEMINI_VISION_CONFIG.ENDPOINT}?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -815,209 +657,217 @@
       })
     });
 
-    if (!res.ok) throw new Error(`API ${res.status}`);
-    const data = await res.json();
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    const match = raw.match(/\{[\s\S]*\}/);
-    if (!match) throw new Error("Unstructured response");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const match = text.match(/\{[\s\S]*\}/);
+    if (!match) throw new Error("Unstructured JSON");
     const parsed = JSON.parse(match[0]);
-    const validLoc = state.locations.find((l) => l.id === parsed.locationId);
-    if (!validLoc) throw new Error("Location ID not in verified directory");
+    const valid = Store.CAMPUS_PLACES.find((p) => p.id === parsed.placeId);
+    if (!valid) throw new Error("Invalid placeId");
 
     return {
-      locationId: validLoc.id,
-      note: `Gemini Vision (visible cues): ${parsed.reason || validLoc.name}`
+      placeId: valid.id,
+      note: `Gemini Vision: ${parsed.reason || valid.name}`
     };
   }
 
-  async function handleLensFile(file) {
+  async function processLookupPhoto(file) {
     if (!file || !file.type.startsWith("image/")) {
-      showToast("Please select a valid image file.");
+      showToast("Please upload a valid image file (JPG, PNG, WebP).");
       return;
     }
 
-    const dataUrl = await compressImage(file, 960);
-    el.dropzoneIdle.hidden = true;
-    el.dropzoneActive.hidden = false;
-    el.lensPreviewImg.src = dataUrl;
-    el.lensFileMeta.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+    const dataUrl = await compressFileToDataUrl(file, 960);
+    el.lookupIdle.hidden = true;
+    el.lookupPreviewWrap.hidden = false;
+    el.lookupPreviewImg.src = dataUrl;
+    el.lookupPreviewMeta.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
 
-    state.lensMatchNote = "Inspecting visible features…";
-    renderVerifiedGuideSheet();
+    state.lookupMatchNote = "Analyzing photo…";
+    openLookupModal();
 
-    const apiKey = Store.getGeminiApiKey();
-    if (apiKey) {
+    const activeKey = Store.getGeminiKey() || GEMINI_VISION_CONFIG.API_KEY;
+    if (activeKey) {
       try {
         const base64 = dataUrl.split(",")[1];
-        const visionResult = await matchWithGeminiVision(apiKey, base64);
-        state.selectedLocationId = visionResult.locationId;
-        state.lensMatchNote = visionResult.note;
-        renderVerifiedZones();
-        renderVerifiedGuideSheet();
+        const aiResult = await callGeminiVision(activeKey, base64);
+        state.selectedPlaceId = aiResult.placeId;
+        state.lookupMatchNote = aiResult.note;
+        renderLookupPresets();
+        renderPlaceDossier();
         return;
       } catch {
-        // Fallback cleanly to local directory matching without fabricating details
+        // Fallback smoothly to local matcher if offline or API key fails
       }
     }
 
-    const localResult = matchLocalDirectory(file);
-    state.selectedLocationId = localResult.locationId;
-    state.lensMatchNote = localResult.note;
-    renderVerifiedZones();
-    renderVerifiedGuideSheet();
+    const localResult = await smartLocalMatcher(file, dataUrl);
+    state.selectedPlaceId = localResult.placeId;
+    state.lookupMatchNote = localResult.note;
+    renderLookupPresets();
+    renderPlaceDossier();
   }
 
-  function syncGeminiStatus() {
-    const key = Store.getGeminiApiKey();
-    el.geminiKeyInput.value = key;
-    el.geminiStatusText.textContent = key
-      ? "Gemini Vision key saved (strict directory matching enabled)"
-      : "Local directory matcher active";
+  function syncGeminiUI() {
+    const key = Store.getGeminiKey() || GEMINI_VISION_CONFIG.API_KEY;
+    el.geminiApiInput.value = Store.getGeminiKey();
+    el.geminiModeStatus.textContent = key
+      ? "Active Mode: Gemini Vision Hook Ready (with local fallback)"
+      : "Active Mode: Local Matcher + Verified Presets";
   }
 
   /* ------------------------------------------------------------------------
-     Admin Editorial Desk (Articles CRUD & Verified Locations CRUD)
+     Notice / Article Reader Modal
      ------------------------------------------------------------------------ */
-  function populateLocationSelectOptions() {
-    el.artLocation.innerHTML = state.locations
-      .map((l) => `<option value="${escapeHTML(l.id)}">${escapeHTML(l.name)}</option>`)
-      .join("");
+  function openReaderModal(postId) {
+    const post = state.posts.find((p) => p.id === postId);
+    if (!post) return;
+
+    const place = getPlaceById(post.locationId);
+    state.activeReaderPostId = postId;
+
+    el.readerCategory.textContent = post.category;
+    el.readerUrgent.hidden = !post.urgent;
+    el.readerDemo.hidden = !(post.isDemo && state.demoBadgeVisible);
+    el.readerDept.textContent = post.department;
+    el.readerRef.textContent = post.refId;
+    el.readerDate.textContent = post.date;
+    el.readerLocationBtn.textContent = `${place.name} →`;
+    el.readerLocationBtn.dataset.placeId = place.id;
+    el.readerHeadline.textContent = post.headline;
+    el.readerSummary.textContent = post.summary;
+    el.readerVisual.innerHTML = getPostVisualHTML(post);
+    el.readerProse.innerHTML = post.body.map((p) => `<p>${escapeHTML(p)}</p>`).join("");
+
+    el.readerSourceLink.href = post.sourceUrl || "https://www.amrita.edu/campus/chennai/";
+    el.readerSourceLabel.textContent = post.sourceLabel || "Amrita Chennai Official Portal";
+    el.readerAdminActions.hidden = !state.isAdmin;
+
+    el.readerModal.hidden = false;
+    syncBodyScroll();
+    el.readerCloseBtn.focus();
   }
 
-  function resetArticleEditorForm() {
-    el.articleEditorForm.reset();
-    el.editArticleId.value = "";
-    state.pendingArticlePhoto = null;
-    el.artPhotoPreviewWrap.hidden = true;
-    el.artFormError.hidden = true;
-    el.artSubmitBtn.textContent = "Publish Verified Dispatch";
-    el.artDate.value = new Date().toLocaleDateString("en-IN", {
+  function closeReaderModal() {
+    el.readerModal.hidden = true;
+    state.activeReaderPostId = null;
+    syncBodyScroll();
+  }
+
+  async function copyNoticeShareLink() {
+    if (!state.activeReaderPostId) return;
+    const base = window.location.href.split("#")[0];
+    const shareUrl = `${base}#notice=${encodeURIComponent(state.activeReaderPostId)}`;
+    window.history.replaceState(null, "", `#notice=${encodeURIComponent(state.activeReaderPostId)}`);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast("Notice link copied to clipboard.");
+    } catch {
+      showToast("Share link updated in browser address bar.");
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Admin Login, Compose/Edit & Quick-Import from Website / Instagram
+     ------------------------------------------------------------------------ */
+  function populateLocationDropdowns() {
+    const options = Store.CAMPUS_PLACES.map(
+      (p) => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} (${escapeHTML(p.blockCode)})</option>`
+    ).join("");
+    el.compLocation.innerHTML = options;
+    el.impLocation.innerHTML = options;
+  }
+
+  function openLoginModal() {
+    el.loginError.hidden = true;
+    el.loginForm.reset();
+    el.loginModal.hidden = false;
+    syncBodyScroll();
+    el.passcodeInput.focus();
+  }
+
+  function closeLoginModal() {
+    el.loginModal.hidden = true;
+    syncBodyScroll();
+  }
+
+  function switchPublisherTab(tabName) {
+    const isCompose = tabName === "compose";
+    el.composeForm.hidden = !isCompose;
+    el.importForm.hidden = isCompose;
+    el.pubTabs.forEach((t) => {
+      const active = t.dataset.pubTab === tabName;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  function resetComposeForm() {
+    el.composeForm.reset();
+    el.composeEditId.value = "";
+    state.pendingUploadedImageData = null;
+    el.compImagePreviewWrap.hidden = true;
+    el.composeError.hidden = true;
+    el.composeSubmitBtn.textContent = "Publish to Live Feed";
+    el.publisherTitle.textContent = "Publish or Import Official Update";
+    el.compDate.value = new Date().toLocaleDateString("en-IN", {
       month: "short",
       day: "numeric",
       year: "numeric"
     });
   }
 
-  function loadArticleIntoEditor(id) {
-    const art = state.articles.find((a) => a.id === id);
-    if (!art) return;
-    switchDeskTab("articles");
-    el.editArticleId.value = art.id;
-    el.artHeadline.value = art.headline;
-    el.artCategory.value = art.category;
-    el.artFormat.value = art.format || "slip";
-    el.artSource.value = art.source;
-    el.artNoticeId.value = art.noticeId || "";
-    el.artDate.value = art.dateLabel;
-    el.artLocation.value = art.locationId || state.locations[0]?.id || "";
-    el.artSummary.value = art.summary || "";
-    el.artBody.value = art.body.join("\n\n");
-    el.artUrgent.checked = Boolean(art.urgent);
-    el.artPinned.checked = Boolean(art.pinned);
-
-    if (art.photoDataUrl) {
-      state.pendingArticlePhoto = art.photoDataUrl;
-      el.artPhotoPreview.src = art.photoDataUrl;
-      el.artPhotoPreviewWrap.hidden = false;
-    } else {
-      state.pendingArticlePhoto = null;
-      el.artPhotoPreviewWrap.hidden = true;
-    }
-
-    el.artFormError.hidden = true;
-    el.artSubmitBtn.textContent = "Save Dispatch Changes";
-    openEditorialDesk();
-  }
-
-  function renderDeskArticlesList() {
-    el.deskArticlesList.innerHTML = state.articles
-      .map(
-        (a) => `
-      <li class="manage-item-row">
-        <div class="manage-item-info">
-          <strong>${escapeHTML(a.headline)}</strong>
-          <span>${escapeHTML(a.category)} • ${escapeHTML(a.source)}${a.isSample ? " • Sample Template" : ""}</span>
-        </div>
-        <div class="manage-item-btns">
-          <button type="button" class="text-btn" data-edit-article="${escapeHTML(a.id)}">Edit</button>
-          <button type="button" class="text-btn" data-delete-article="${escapeHTML(a.id)}">Delete</button>
-        </div>
-      </li>
-    `
-      )
-      .join("");
-  }
-
-  function resetLocationEditorForm() {
-    el.locationEditorForm.reset();
-    el.editLocationId.value = "";
-    el.locFormError.hidden = true;
-    el.locSubmitBtn.textContent = "Save Verified Place";
-  }
-
-  function loadLocationIntoEditor(id) {
-    const loc = state.locations.find((l) => l.id === id);
-    if (!loc) return;
-    switchDeskTab("locations");
-    el.editLocationId.value = loc.id;
-    el.locName.value = loc.name;
-    el.locZone.value = loc.zone;
-    el.locBlock.value = loc.blockFloor;
-    el.locFacilities.value = loc.facilities.join("\n");
-    el.locHours.value = loc.openHours;
-    el.locPlate.value = loc.plate || "academic";
-    el.locVerifiedBy.value = loc.verifiedBy || "";
-    el.locFormError.hidden = true;
-    el.locSubmitBtn.textContent = "Update Campus Place";
-  }
-
-  function renderDeskLocationsList() {
-    el.deskLocationsList.innerHTML = state.locations
-      .map(
-        (l) => `
-      <li class="manage-item-row">
-        <div class="manage-item-info">
-          <strong>${escapeHTML(l.name)}</strong>
-          <span>${escapeHTML(l.zone)} • ${escapeHTML(l.openHours)}</span>
-        </div>
-        <div class="manage-item-btns">
-          <button type="button" class="text-btn" data-edit-location="${escapeHTML(l.id)}">Edit</button>
-          <button type="button" class="text-btn" data-delete-location="${escapeHTML(l.id)}">Delete</button>
-        </div>
-      </li>
-    `
-      )
-      .join("");
-  }
-
-  function switchDeskTab(tabName) {
-    const isArticles = tabName === "articles";
-    el.deskArticlesPanel.hidden = !isArticles;
-    el.deskLocationsPanel.hidden = isArticles;
-    el.deskTabs.forEach((t) => {
-      const active = t.dataset.deskTab === tabName;
-      t.classList.toggle("is-active", active);
-      t.setAttribute("aria-selected", String(active));
-    });
-  }
-
-  function openEditorialDesk() {
+  function openPublisherModal(tabName = "compose", editPostId = null) {
     if (!state.isAdmin) {
       openLoginModal();
       return;
     }
-    populateLocationSelectOptions();
-    renderDeskArticlesList();
-    renderDeskLocationsList();
-    el.deskBackdrop.hidden = false;
-    document.body.style.overflow = "hidden";
+
+    switchPublisherTab(tabName);
+    if (editPostId) {
+      const post = state.posts.find((p) => p.id === editPostId);
+      if (post) {
+        el.composeEditId.value = post.id;
+        el.compHeadline.value = post.headline;
+        el.compCategory.value = post.category;
+        el.compDept.value = post.department;
+        el.compLocation.value = post.locationId;
+        el.compRef.value = post.refId;
+        el.compDate.value = post.date;
+        el.compSummary.value = post.summary;
+        el.compBody.value = post.body.join("\n\n");
+        el.compSourceUrl.value = post.sourceUrl || "";
+        el.compUrgent.checked = Boolean(post.urgent);
+
+        if (post.imageUrl && post.imageUrl.startsWith("data:")) {
+          state.pendingUploadedImageData = post.imageUrl;
+          el.compImagePreview.src = post.imageUrl;
+          el.compImagePreviewWrap.hidden = false;
+          el.compImageUrl.value = "";
+        } else {
+          state.pendingUploadedImageData = null;
+          el.compImagePreviewWrap.hidden = true;
+          el.compImageUrl.value = post.imageUrl || "";
+        }
+
+        el.publisherTitle.textContent = "Edit Campus Notice";
+        el.composeSubmitBtn.textContent = "Save Notice Changes";
+      }
+    } else if (tabName === "compose") {
+      resetComposeForm();
+    } else {
+      el.importForm.reset();
+      el.importError.hidden = true;
+    }
+
+    el.publisherModal.hidden = false;
+    syncBodyScroll();
   }
 
-  function closeEditorialDesk() {
-    el.deskBackdrop.hidden = true;
-    if (el.readerBackdrop.hidden && el.loginModalBackdrop.hidden) {
-      document.body.style.overflow = "";
-    }
+  function closePublisherModal() {
+    el.publisherModal.hidden = true;
+    syncBodyScroll();
   }
 
   /* ------------------------------------------------------------------------
@@ -1026,399 +876,397 @@
   function bindEvents() {
     el.brandHomeLink.addEventListener("click", (e) => {
       e.preventDefault();
-      state.viewMode = "feed";
-      state.activeSection = "All Updates";
+      clearFilters();
+    });
+
+    el.searchInput.addEventListener("input", () => {
+      state.searchQuery = el.searchInput.value;
+      el.clearSearchBtn.hidden = !state.searchQuery;
       renderFeed();
     });
 
-    el.sectionTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        state.viewMode = "feed";
-        state.activeSection = tab.dataset.section;
-        renderFeed();
-      });
+    el.clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      el.searchInput.value = "";
+      el.clearSearchBtn.hidden = true;
+      renderFeed();
+      el.searchInput.focus();
     });
 
-    el.filterInput.addEventListener("input", () => {
-      state.filterQuery = el.filterInput.value;
-      el.clearFilterBtn.hidden = !state.filterQuery;
-      if (state.viewMode === "lens") state.viewMode = "feed";
+    el.resetFiltersBtn.addEventListener("click", clearFilters);
+
+    el.categoryTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      state.activeCategory = btn.dataset.category;
       renderFeed();
     });
 
-    el.clearFilterBtn.addEventListener("click", () => {
-      state.filterQuery = "";
-      el.filterInput.value = "";
-      el.clearFilterBtn.hidden = true;
-      renderFeed();
-      el.filterInput.focus();
+    // Campus Photo Lookup launches
+    el.openLookupHeaderBtn.addEventListener("click", () => openLookupModal());
+    el.sidebarOpenFullLookup.addEventListener("click", () => openLookupModal());
+    el.footerLookupBtn.addEventListener("click", () => openLookupModal());
+    el.lookupCloseBtn.addEventListener("click", closeLookupModal);
+    el.lookupModal.addEventListener("click", (e) => {
+      if (e.target === el.lookupModal) closeLookupModal();
     });
 
-    el.navLensBtn.addEventListener("click", () => {
-      if (state.viewMode === "lens") {
-        state.viewMode = "feed";
-        renderFeed();
-      } else {
-        openCampusLens();
+    // Sidebar dropzone
+    el.sidebarDropzone.addEventListener("click", () => el.sidebarFileInput.click());
+    el.sidebarDropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        el.sidebarFileInput.click();
       }
     });
+    el.sidebarDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      el.sidebarDropzone.classList.add("is-dragover");
+    });
+    el.sidebarDropzone.addEventListener("dragleave", () => {
+      el.sidebarDropzone.classList.remove("is-dragover");
+    });
+    el.sidebarDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      el.sidebarDropzone.classList.remove("is-dragover");
+      const file = e.dataTransfer?.files?.[0];
+      if (file) processLookupPhoto(file);
+    });
+    el.sidebarFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) processLookupPhoto(file);
+      e.target.value = "";
+    });
 
-    el.lensBackBtn.addEventListener("click", () => {
-      state.viewMode = "feed";
+    // Lookup modal dropzone & camera
+    el.lookupBrowseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      el.lookupFileInput.click();
+    });
+    el.lookupCameraBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      el.lookupCameraInput.click();
+    });
+    el.lookupDropzone.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      if (el.lookupPreviewWrap.hidden) el.lookupFileInput.click();
+    });
+    el.lookupDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      el.lookupDropzone.classList.add("is-dragover");
+    });
+    el.lookupDropzone.addEventListener("dragleave", () => {
+      el.lookupDropzone.classList.remove("is-dragover");
+    });
+    el.lookupDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      el.lookupDropzone.classList.remove("is-dragover");
+      const file = e.dataTransfer?.files?.[0];
+      if (file) processLookupPhoto(file);
+    });
+    el.lookupFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) processLookupPhoto(file);
+    });
+    el.lookupCameraInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) processLookupPhoto(file);
+    });
+    el.lookupClearBtn.addEventListener("click", () => {
+      el.lookupFileInput.value = "";
+      el.lookupCameraInput.value = "";
+      el.lookupPreviewWrap.hidden = true;
+      el.lookupIdle.hidden = false;
+      el.lookupPreviewImg.removeAttribute("src");
+      state.lookupMatchNote = "Cleared photo — pick any landmark preset below.";
+      renderPlaceDossier();
+    });
+
+    el.saveGeminiBtn.addEventListener("click", () => {
+      Store.setGeminiKey(el.geminiApiInput.value);
+      syncGeminiUI();
+      showToast(Store.getGeminiKey() ? "Gemini Vision key saved locally." : "Gemini key cleared; using local matcher.");
+    });
+
+    // Demo Mode Footer Toggle
+    el.demoModeToggleBtn.addEventListener("click", () => {
+      state.demoBadgeVisible = !state.demoBadgeVisible;
+      Store.setDemoBadgeVisible(state.demoBadgeVisible);
+      syncDemoBadgeUI();
       renderFeed();
     });
 
-    el.footerLensBtn.addEventListener("click", () => openCampusLens());
+    // Reader Modal
+    el.readerCloseBtn.addEventListener("click", closeReaderModal);
+    el.readerModal.addEventListener("click", (e) => {
+      if (e.target === el.readerModal) closeReaderModal();
+    });
+    el.readerCopyBtn.addEventListener("click", copyNoticeShareLink);
+    el.readerLocationBtn.addEventListener("click", () => {
+      const placeId = el.readerLocationBtn.dataset.placeId;
+      closeReaderModal();
+      openLookupModal(placeId);
+    });
+    el.readerEditBtn.addEventListener("click", () => {
+      const id = state.activeReaderPostId;
+      closeReaderModal();
+      if (id) openPublisherModal("compose", id);
+    });
+    el.readerDeleteBtn.addEventListener("click", () => {
+      if (!state.isAdmin || !state.activeReaderPostId) return;
+      state.posts = Store.deletePost(state.activeReaderPostId);
+      closeReaderModal();
+      renderFeed();
+      showToast("Notice deleted from feed.");
+    });
 
-    // Admin auth triggers
-    el.headerAdminBtn.addEventListener("click", () => {
-      if (state.isAdmin) logoutAdmin();
-      else openLoginModal();
+    // Admin Login & Control Bar
+    el.topAdminBtn.addEventListener("click", () => {
+      if (state.isAdmin) {
+        state.isAdmin = false;
+        Store.setAdmin(false);
+        syncAdminStateUI();
+        renderFeed();
+        showToast("Logged out. Returned to Read-Only View.");
+      } else {
+        openLoginModal();
+      }
     });
     el.footerAdminBtn.addEventListener("click", () => {
-      if (state.isAdmin) openEditorialDesk();
+      if (state.isAdmin) openPublisherModal("compose");
       else openLoginModal();
     });
-    el.openDeskBtn.addEventListener("click", openEditorialDesk);
-    el.bannerNewPostBtn.addEventListener("click", () => {
-      resetArticleEditorForm();
-      switchDeskTab("articles");
-      openEditorialDesk();
-    });
-    el.bannerClearSamplesBtn.addEventListener("click", () => {
-      state.articles = Store.clearSampleTemplates();
-      syncAdminUI();
-      renderFeed();
-      renderDeskArticlesList();
-      showToast("Removed all [Sample Template] posts.");
-    });
-
     el.loginCloseBtn.addEventListener("click", closeLoginModal);
     el.loginCancelBtn.addEventListener("click", closeLoginModal);
-    el.loginModalBackdrop.addEventListener("click", (e) => {
-      if (e.target === el.loginModalBackdrop) closeLoginModal();
+    el.loginModal.addEventListener("click", (e) => {
+      if (e.target === el.loginModal) closeLoginModal();
     });
-
-    el.adminLoginForm.addEventListener("submit", (e) => {
+    el.loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (Store.verifyAdminPasscode(el.adminPasscodeInput.value)) {
+      if (Store.verifyPasscode(el.passcodeInput.value)) {
         state.isAdmin = true;
-        Store.setAdminLoggedIn(true);
+        Store.setAdmin(true);
         closeLoginModal();
-        syncAdminUI();
+        syncAdminStateUI();
         renderFeed();
-        resetArticleEditorForm();
-        openEditorialDesk();
-        showToast("Editorial Desk unlocked.");
+        showToast("Admin session active — Editorial Control Bar unlocked.");
       } else {
-        el.loginError.textContent = "Incorrect passcode. Check ADMIN_PASSCODE in data.js (demo: AMRITA2026).";
+        el.loginError.textContent = "Incorrect passcode. Use demo passcode: AMRITA2026";
         el.loginError.hidden = false;
       }
     });
 
-    // Editorial Desk controls
-    el.deskLogoutBtn.addEventListener("click", logoutAdmin);
-    el.deskCloseBtn.addEventListener("click", closeEditorialDesk);
-    el.deskBackdrop.addEventListener("click", (e) => {
-      if (e.target === el.deskBackdrop) closeEditorialDesk();
+    el.openComposeBtn.addEventListener("click", () => openPublisherModal("compose"));
+    el.openImporterBtn.addEventListener("click", () => openPublisherModal("import"));
+    el.resetDemoBtn.addEventListener("click", () => {
+      state.posts = Store.resetDemoData();
+      clearFilters();
+      showToast("Demo data reset to the 6 starter campus entries.");
+    });
+    el.adminLogoutBtn.addEventListener("click", () => {
+      state.isAdmin = false;
+      Store.setAdmin(false);
+      syncAdminStateUI();
+      renderFeed();
+      showToast("Logged out of Editor session.");
     });
 
-    el.deskTabs.forEach((tab) => {
-      tab.addEventListener("click", () => switchDeskTab(tab.dataset.deskTab));
+    // Publisher Modal
+    el.publisherCloseBtn.addEventListener("click", closePublisherModal);
+    el.composeCancelBtn.addEventListener("click", closePublisherModal);
+    el.importCancelBtn.addEventListener("click", closePublisherModal);
+    el.publisherModal.addEventListener("click", (e) => {
+      if (e.target === el.publisherModal) closePublisherModal();
+    });
+    el.pubTabs.forEach((tab) => {
+      tab.addEventListener("click", () => switchPublisherTab(tab.dataset.pubTab));
     });
 
-    el.artPhoto.addEventListener("change", async (e) => {
+    el.compImageFile.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        const compressed = await compressImage(file, 960);
-        state.pendingArticlePhoto = compressed;
-        el.artPhotoPreview.src = compressed;
-        el.artPhotoPreviewWrap.hidden = false;
+        const compressed = await compressFileToDataUrl(file, 960);
+        state.pendingUploadedImageData = compressed;
+        el.compImagePreview.src = compressed;
+        el.compImagePreviewWrap.hidden = false;
       } catch {
-        showToast("Could not process attached image.");
+        showToast("Unable to process selected image file.");
       }
     });
 
-    el.artPhotoRemoveBtn.addEventListener("click", () => {
-      state.pendingArticlePhoto = null;
-      el.artPhoto.value = "";
-      el.artPhotoPreviewWrap.hidden = true;
+    el.compRemoveImageBtn.addEventListener("click", () => {
+      state.pendingUploadedImageData = null;
+      el.compImageFile.value = "";
+      el.compImagePreviewWrap.hidden = true;
     });
 
-    el.artResetFormBtn.addEventListener("click", resetArticleEditorForm);
-
-    el.articleEditorForm.addEventListener("submit", (e) => {
+    el.composeForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!state.isAdmin) return;
 
-      const headline = el.artHeadline.value.trim();
-      const source = el.artSource.value.trim();
-      const dateLabel = el.artDate.value.trim();
-      const bodyRaw = el.artBody.value.trim();
+      const headline = el.compHeadline.value.trim();
+      const dept = el.compDept.value.trim();
+      const date = el.compDate.value.trim();
+      const bodyRaw = el.compBody.value.trim();
 
-      if (!headline || !source || !dateLabel || !bodyRaw) {
-        el.artFormError.textContent = "Please complete Headline, Official Source, Date Label, and Full Dispatch Text.";
-        el.artFormError.hidden = false;
+      if (!headline || !dept || !date || !bodyRaw) {
+        el.composeError.textContent = "Please complete Headline, Issuing Department, Date, and Full Content.";
+        el.composeError.hidden = false;
         return;
       }
 
       const paragraphs = bodyRaw.split(/\n+/).map((p) => p.trim()).filter(Boolean);
-      const locId = el.artLocation.value;
-      const locObj = state.locations.find((l) => l.id === locId);
-      const existingId = el.editArticleId.value;
+      const editId = el.composeEditId.value;
+      const sourceUrl = el.compSourceUrl.value.trim() || "https://www.amrita.edu/campus/chennai/";
+      const imageUrl = state.pendingUploadedImageData || el.compImageUrl.value.trim() || "";
 
-      const articleObj = {
-        id: existingId || `dispatch-${Date.now()}`,
-        isSample: false,
-        pinned: el.artPinned.checked,
-        format: el.artFormat.value,
-        category: el.artCategory.value,
-        urgent: el.artUrgent.checked,
-        noticeId: el.artNoticeId.value.trim() || `AVV-${String(Date.now()).slice(-4)}`,
+      const postObj = {
+        id: editId || `notice-${Date.now()}`,
+        isDemo: false,
+        category: el.compCategory.value,
+        urgent: el.compUrgent.checked,
+        refId: el.compRef.value.trim() || `AVV/CHN/${String(Date.now()).slice(-4)}`,
+        department: dept,
+        date,
+        locationId: el.compLocation.value,
         headline,
-        summary: el.artSummary.value.trim() || paragraphs[0].slice(0, 165),
-        source,
-        dateLabel,
-        locationId: locId,
-        plate: (locObj && locObj.plate) || "academic",
-        photoDataUrl: state.pendingArticlePhoto || null,
+        summary: el.compSummary.value.trim() || paragraphs[0].slice(0, 165),
+        sourceUrl,
+        sourceLabel: sourceUrl.includes("instagram.com") ? "Instagram • @amritachennai" : "Official Campus Source",
+        imageUrl,
         body: paragraphs
       };
 
-      state.articles = Store.upsertArticle(articleObj);
-      resetArticleEditorForm();
-      syncAdminUI();
-      renderDeskArticlesList();
+      state.posts = Store.upsertPost(postObj);
+      closePublisherModal();
       renderFeed();
-      showToast(existingId ? "Dispatch updated." : "Verified dispatch published.");
+      showToast(editId ? "Notice updated." : "Published to live campus feed.");
     });
 
-    el.deskClearSamplesBtn.addEventListener("click", () => {
-      state.articles = Store.clearSampleTemplates();
-      syncAdminUI();
-      renderDeskArticlesList();
-      renderFeed();
-      showToast("All [Sample Template] posts deleted.");
-    });
-
-    el.deskRestoreSamplesBtn.addEventListener("click", () => {
-      state.articles = Store.restoreStarterTemplates();
-      syncAdminUI();
-      renderDeskArticlesList();
-      renderFeed();
-      showToast("Starter templates restored.");
-    });
-
-    el.locResetFormBtn.addEventListener("click", resetLocationEditorForm);
-
-    el.locationEditorForm.addEventListener("submit", (e) => {
+    el.importForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!state.isAdmin) return;
 
-      const name = el.locName.value.trim();
-      const zone = el.locZone.value.trim();
-      const blockFloor = el.locBlock.value.trim();
-      const facilities = el.locFacilities.value.split(/\n+/).map((f) => f.trim()).filter(Boolean);
-      const openHours = el.locHours.value.trim();
-
-      if (!name || !zone || !blockFloor || !facilities.length || !openHours) {
-        el.locFormError.textContent = "Please fill in all verified location fields.";
-        el.locFormError.hidden = false;
+      const url = el.impUrl.value.trim();
+      const caption = el.impCaption.value.trim();
+      if (!url || !caption) {
+        el.importError.textContent = "Please paste both the official post URL and caption/announcement text.";
+        el.importError.hidden = false;
         return;
       }
 
-      const existingId = el.editLocationId.value;
-      const slug = existingId || name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || `loc-${Date.now()}`;
-      const existing = state.locations.find((l) => l.id === slug);
+      const lines = caption.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+      const rawFirst = lines[0];
+      const headline = rawFirst.length > 130 ? `${rawFirst.slice(0, 127)}…` : rawFirst;
+      const bodyParagraphs = lines.length > 1 ? lines.slice(1) : [caption];
+      const isIg = url.toLowerCase().includes("instagram.com");
 
-      const locObj = {
-        id: slug,
-        name,
-        zone,
-        blockFloor,
-        facilities,
-        openHours,
-        plate: el.locPlate.value,
-        keywords: existing?.keywords || name.toLowerCase().split(/\s+/),
-        verifiedBy: el.locVerifiedBy.value.trim() || "Verified by Campus Admin"
+      const importedPost = {
+        id: `import-${Date.now()}`,
+        isDemo: false,
+        category: el.impCategory.value,
+        urgent: el.impUrgent.checked,
+        refId: isIg ? `IG-${String(Date.now()).slice(-4)}` : `WEB-${String(Date.now()).slice(-4)}`,
+        department: isIg ? "Official Campus Instagram (@amritachennai)" : "Amrita Chennai Website Portal",
+        date: new Date().toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }),
+        locationId: el.impLocation.value,
+        headline,
+        summary: bodyParagraphs[0].slice(0, 165),
+        sourceUrl: url,
+        sourceLabel: isIg ? "Imported from @amritachennai" : "Imported from amrita.edu",
+        imageUrl: el.impImageUrl.value.trim() || "",
+        body: bodyParagraphs
       };
 
-      state.locations = Store.upsertLocation(locObj);
-      state.selectedLocationId = locObj.id;
-      resetLocationEditorForm();
-      populateLocationSelectOptions();
-      syncAdminUI();
-      renderDeskLocationsList();
+      state.posts = Store.upsertPost(importedPost);
+      closePublisherModal();
       renderFeed();
-      showToast(`Saved "${locObj.name}" to Verified Campus Guide.`);
+      showToast("Formatted and published imported campus update.");
     });
 
-    // Reader Sheet
-    el.readerCloseBtn.addEventListener("click", closeReaderSheet);
-    el.readerBackdrop.addEventListener("click", (e) => {
-      if (e.target === el.readerBackdrop) closeReaderSheet();
-    });
-    el.readerShareBtn.addEventListener("click", copyDispatchLink);
-    el.readerOpenGuideBtn.addEventListener("click", () => {
-      const locId = el.readerOpenGuideBtn.dataset.locationId;
-      closeReaderSheet();
-      openCampusLens(locId);
-    });
-    el.readerEditBtn.addEventListener("click", () => {
-      const id = state.activeReaderArticleId;
-      closeReaderSheet();
-      if (id) loadArticleIntoEditor(id);
-    });
-    el.readerDeleteBtn.addEventListener("click", () => {
-      if (!state.isAdmin || !state.activeReaderArticleId) return;
-      state.articles = Store.deleteArticle(state.activeReaderArticleId);
-      closeReaderSheet();
-      syncAdminUI();
-      renderDeskArticlesList();
-      renderFeed();
-      showToast("Dispatch deleted.");
-    });
-
-    // Campus Lens upload & camera
-    el.lensChooseBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      el.lensFileInput.click();
-    });
-    el.lensSnapBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      el.lensCameraInput.click();
-    });
-    el.lensDropzone.addEventListener("click", (e) => {
-      if (e.target.closest("button")) return;
-      if (el.dropzoneActive.hidden) el.lensFileInput.click();
-    });
-    el.lensDropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      el.lensDropzone.classList.add("is-dragover");
-    });
-    el.lensDropzone.addEventListener("dragleave", () => {
-      el.lensDropzone.classList.remove("is-dragover");
-    });
-    el.lensDropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      el.lensDropzone.classList.remove("is-dragover");
-      const file = e.dataTransfer?.files?.[0];
-      if (file) handleLensFile(file);
-    });
-    el.lensFileInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (file) handleLensFile(file);
-    });
-    el.lensCameraInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (file) handleLensFile(file);
-    });
-    el.lensClearBtn.addEventListener("click", () => {
-      el.lensFileInput.value = "";
-      el.lensCameraInput.value = "";
-      el.dropzoneActive.hidden = true;
-      el.dropzoneIdle.hidden = false;
-      el.lensPreviewImg.removeAttribute("src");
-      state.lensMatchNote = "Photo cleared — select any verified campus zone below.";
-      renderVerifiedGuideSheet();
-    });
-    el.saveGeminiKeyBtn.addEventListener("click", () => {
-      Store.setGeminiApiKey(el.geminiKeyInput.value);
-      syncGeminiStatus();
-      showToast(Store.getGeminiApiKey() ? "Gemini Vision key saved locally." : "API key cleared.");
-    });
-
-    // Global delegated clicks
+    // Global Event Delegation for Feed Rows, Presets & Linked Updates
     document.addEventListener("click", (e) => {
-      const openArt = e.target.closest("[data-open-article]");
-      if (openArt) {
-        openReaderSheet(openArt.dataset.openArticle);
+      const openPostBtn = e.target.closest("[data-open-post]");
+      if (openPostBtn) {
+        openReaderModal(openPostBtn.dataset.openPost);
         return;
       }
 
-      const zoneBtn = e.target.closest("[data-select-zone]");
-      if (zoneBtn) {
-        state.selectedLocationId = zoneBtn.dataset.selectZone;
-        const loc = state.locations.find((l) => l.id === state.selectedLocationId);
-        state.lensMatchNote = `Selected ${loc ? loc.name : "campus space"}`;
-        renderVerifiedZones();
-        renderVerifiedGuideSheet();
+      const openPlaceBtn = e.target.closest("[data-open-place]");
+      if (openPlaceBtn) {
+        openLookupModal(openPlaceBtn.dataset.openPlace);
+        return;
+      }
+
+      const selectPlaceBtn = e.target.closest("[data-select-place]");
+      if (selectPlaceBtn) {
+        state.selectedPlaceId = selectPlaceBtn.dataset.selectPlace;
+        const chosen = getPlaceById(state.selectedPlaceId);
+        state.lookupMatchNote = `Verified landmark preset: ${chosen.name}`;
+        renderLookupPresets();
+        renderPlaceDossier();
+        return;
+      }
+
+      const jumpPostBtn = e.target.closest("[data-jump-post]");
+      if (jumpPostBtn) {
+        const postId = jumpPostBtn.dataset.jumpPost;
+        closeLookupModal();
+        openReaderModal(postId);
         return;
       }
 
       if (!state.isAdmin) return;
 
-      const editArt = e.target.closest("[data-edit-article]");
-      if (editArt) {
-        loadArticleIntoEditor(editArt.dataset.editArticle);
+      const editPostBtn = e.target.closest("[data-edit-post]");
+      if (editPostBtn) {
+        openPublisherModal("compose", editPostBtn.dataset.editPost);
         return;
       }
 
-      const delArt = e.target.closest("[data-delete-article]");
-      if (delArt) {
-        state.articles = Store.deleteArticle(delArt.dataset.deleteArticle);
-        syncAdminUI();
-        renderDeskArticlesList();
+      const delPostBtn = e.target.closest("[data-delete-post]");
+      if (delPostBtn) {
+        state.posts = Store.deletePost(delPostBtn.dataset.deletePost);
         renderFeed();
-        showToast("Dispatch removed.");
-        return;
-      }
-
-      const editLoc = e.target.closest("[data-edit-location]");
-      if (editLoc) {
-        loadLocationIntoEditor(editLoc.dataset.editLocation);
-        return;
-      }
-
-      const delLoc = e.target.closest("[data-delete-location]");
-      if (delLoc) {
-        if (state.locations.length <= 1) {
-          showToast("Keep at least one campus zone in the directory.");
-          return;
-        }
-        state.locations = Store.deleteLocation(delLoc.dataset.deleteLocation);
-        if (state.selectedLocationId === delLoc.dataset.deleteLocation) {
-          state.selectedLocationId = state.locations[0].id;
-        }
-        populateLocationSelectOptions();
-        syncAdminUI();
-        renderDeskLocationsList();
-        renderFeed();
-        showToast("Location entry deleted.");
+        showToast("Notice deleted.");
       }
     });
 
+    // Keyboard accessibility (Enter/Space on clickable headlines, Esc closes top modal)
     document.addEventListener("keydown", (e) => {
-      if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-open-article][role='button']")) {
+      if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-open-post][role='button']")) {
         e.preventDefault();
-        openReaderSheet(e.target.closest("[data-open-article]").dataset.openArticle);
+        openReaderModal(e.target.closest("[data-open-post]").dataset.openPost);
       }
       if (e.key === "Escape") {
-        if (!el.loginModalBackdrop.hidden) closeLoginModal();
-        else if (!el.deskBackdrop.hidden) closeEditorialDesk();
-        else if (!el.readerBackdrop.hidden) closeReaderSheet();
+        if (!el.publisherModal.hidden) closePublisherModal();
+        else if (!el.loginModal.hidden) closeLoginModal();
+        else if (!el.lookupModal.hidden) closeLookupModal();
+        else if (!el.readerModal.hidden) closeReaderModal();
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     Bootstrap
+     Initialize Application
      ------------------------------------------------------------------------ */
   function init() {
     formatLiveDate();
-    syncAdminUI();
-    syncGeminiStatus();
-    populateLocationSelectOptions();
+    populateLocationDropdowns();
+    syncAdminStateUI();
+    syncDemoBadgeUI();
+    syncGeminiUI();
+    renderSidebarPresets();
     renderFeed();
     bindEvents();
 
-    // Open shared dispatch if URL has #dispatch=<id>
+    // Open shared notice directly if URL hash has #notice=<id>
     const hash = window.location.hash;
-    if (hash && hash.startsWith("#dispatch=")) {
-      const targetId = decodeURIComponent(hash.slice("#dispatch=".length));
-      if (state.articles.some((a) => a.id === targetId)) {
-        openReaderSheet(targetId);
+    if (hash && hash.startsWith("#notice=")) {
+      const targetId = decodeURIComponent(hash.slice("#notice=".length));
+      if (state.posts.some((p) => p.id === targetId)) {
+        openReaderModal(targetId);
       }
     }
   }

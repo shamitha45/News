@@ -3,255 +3,257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amrita Chennai Dispatch — Campus Zine &amp; Verified Guide</title>
-  <meta name="description" content="Creative digital campus publication and verified facility guide for Amrita Vishwa Vidyapeetham, Chennai Campus (Vengal, Tiruvallur District)." />
+  <title>Amrita Campus Dispatch &amp; Visual Directory — Chennai Campus</title>
+  <meta name="description" content="Centralized academic notices, campus events, and visual place directory for Amrita Vishwa Vidyapeetham, Chennai Campus (Vengal)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to dispatches</a>
 
-  <!-- Live Campus Status Strip -->
-  <div class="status-strip">
-    <div class="container status-strip-inner">
-      <div class="status-items">
-        <span class="mono-pill">AVV • CHENNAI</span>
-        <time id="live-date" datetime="2026-12-07" class="status-date">Monday, Dec 7, 2026</time>
-        <span class="status-sep" aria-hidden="true">/</span>
-        <span class="status-term">Academic Term • Vengal, Tiruvallur</span>
-        <span class="status-sep hide-sm" aria-hidden="true">/</span>
-        <span class="status-notices hide-sm">Active Notices: <strong id="active-notices-count">0</strong></span>
+  <!-- Top Institutional Bar -->
+  <div class="institutional-bar">
+    <div class="container inst-inner">
+      <div class="inst-left">
+        <span class="inst-dot" aria-hidden="true"></span>
+        <span>AMRITA VISHWA VIDYAPEETHAM • CHENNAI CAMPUS (VENGAL)</span>
       </div>
-
-      <div class="status-controls">
-        <span id="access-mode-badge" class="mode-badge">Read-Only Mode</span>
-        <button type="button" id="open-desk-btn" class="desk-trigger-btn" hidden>
-          Editorial Desk
-        </button>
-        <button type="button" id="header-admin-btn" class="admin-link-btn">
-          Editor / Admin Login
+      <div class="inst-right">
+        <time id="live-date" datetime="2026-12-07" class="inst-date">Mon, Dec 7, 2026</time>
+        <span class="inst-sep hide-sm" aria-hidden="true">|</span>
+        <a class="inst-link hide-sm" href="https://www.amrita.edu/campus/chennai/" target="_blank" rel="noopener noreferrer">
+          amrita.edu/campus/chennai &#8599;
+        </a>
+        <a class="inst-link hide-sm" href="https://www.instagram.com/amritachennai/" target="_blank" rel="noopener noreferrer">
+          @amritachennai &#8599;
+        </a>
+        <span class="inst-sep" aria-hidden="true">|</span>
+        <button type="button" id="top-admin-btn" class="inst-admin-btn">
+          Admin / Faculty Editor Login
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Split / Vertical Zine Masthead -->
-  <header class="zine-header">
-    <div class="container masthead-split">
-      <div class="masthead-vertical-rail" aria-hidden="true">
-        <span>VENGAL CAMPUS ZINE</span>
-      </div>
-
-      <div class="masthead-main">
-        <div class="masthead-eyebrow">
-          <span>AMRITA VISHWA VIDYAPEETHAM • CHENNAI CAMPUS</span>
-          <span class="mono-tag">TIRUVALLUR DIST., TN</span>
-        </div>
-        <h1 class="masthead-title">
-          <a href="#all" id="brand-home-link">AMRITA CHENNAI DISPATCH</a>
+  <!-- Main Header & Action Strip -->
+  <header class="portal-header">
+    <div class="container header-grid">
+      <div class="brand-block">
+        <span class="brand-kicker">Vengal, Tiruvallur District • Tamil Nadu</span>
+        <h1 class="brand-title">
+          <a href="#all" id="brand-home-link">AMRITA CAMPUS DISPATCH</a>
         </h1>
-        <p class="masthead-dek">
-          Student campus zine, verified office circulars, and an interactive building &amp; facility directory.
+        <p class="brand-subtitle">
+          Centralized Academic Notices, Campus Events &amp; Visual Place Directory
         </p>
       </div>
 
-      <aside class="masthead-info-card" aria-label="Campus publication status">
-        <div class="info-card-row">
-          <span class="mono-label">EDITION</span>
-          <span>Campus Digital Zine</span>
+      <div class="header-actions">
+        <div class="search-box">
+          <label for="search-input" class="sr-only">Search notices by keyword, department, or tag</label>
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="search-input" placeholder="Search keyword, department, or ref ID…" autocomplete="off" />
+          <button type="button" id="clear-search-btn" class="clear-search-btn" hidden aria-label="Clear search">&times;</button>
         </div>
-        <div class="info-card-row">
-          <span class="mono-label">PUBLISHING</span>
-          <span id="publishing-status-text">Verified Editors Only</span>
-        </div>
-        <div class="info-card-row">
-          <span class="mono-label">DIRECTORY</span>
-          <span id="verified-spots-count">8 Verified Spaces</span>
-        </div>
-      </aside>
+
+        <button type="button" id="open-lookup-header-btn" class="btn-primary lookup-launch-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span>Campus Photo Lookup</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Main Navigation & Pill Section Switcher -->
-    <nav class="main-nav" aria-label="Dispatch sections and Campus Lens">
-      <div class="container main-nav-inner">
-        <div class="pill-tabs" id="section-tabs" role="tablist">
-          <button type="button" class="pill-tab is-active" data-section="All Updates" role="tab" aria-selected="true">All Updates</button>
-          <button type="button" class="pill-tab" data-section="Exams & Academics" role="tab" aria-selected="false">Exams &amp; Academics</button>
-          <button type="button" class="pill-tab" data-section="Placements" role="tab" aria-selected="false">Placements</button>
-          <button type="button" class="pill-tab" data-section="Sports" role="tab" aria-selected="false">Sports</button>
-          <button type="button" class="pill-tab" data-section="Culturals & Clubs" role="tab" aria-selected="false">Culturals &amp; Clubs</button>
-          <button type="button" class="pill-tab" data-section="Campus Circulars" role="tab" aria-selected="false">Campus Circulars</button>
+    <!-- Working Category Filter Tabs with Live Badge Counts -->
+    <nav class="category-nav" aria-label="Dispatch categories">
+      <div class="container category-nav-inner">
+        <div class="category-tabs" id="category-tabs" role="tablist">
+          <!-- Rendered dynamically with live badge counts by script.js -->
         </div>
-
-        <div class="nav-right-tools">
-          <div class="live-filter-wrap">
-            <label for="filter-input" class="sr-only">Filter dispatches</label>
-            <input type="search" id="filter-input" placeholder="Filter by title, notice ID, office…" autocomplete="off" />
-            <button type="button" id="clear-filter-btn" class="clear-filter-btn" hidden aria-label="Clear filter">&times;</button>
-          </div>
-
-          <button type="button" id="nav-lens-btn" class="lens-nav-btn" aria-pressed="false">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-              <circle cx="12" cy="13" r="4"></circle>
-            </svg>
-            <span>Snap &amp; Explore Campus</span>
-          </button>
-        </div>
+        <span id="access-pill" class="access-pill">Read-Only View</span>
       </div>
     </nav>
   </header>
 
-  <!-- Main Content -->
-  <main id="main-content" class="container main-workspace">
-    <!-- Bento & Story-Strip Dispatch Feed -->
-    <section id="dispatch-feed-view" aria-live="polite">
-      <!-- Admin mode quick banner -->
-      <div id="admin-toolbar-banner" class="admin-banner" hidden>
+  <!-- Admin-Only Editorial Control Bar (Revealed on Login) -->
+  <section id="editorial-control-bar" class="editorial-bar" hidden aria-label="Editorial Control Bar">
+    <div class="container editorial-bar-inner">
+      <div class="editorial-bar-info">
+        <span class="mono-badge mono-badge-maroon">FACULTY / EDITOR SESSION</span>
+        <span>Live editing enabled. Changes save automatically in browser storage.</span>
+      </div>
+      <div class="editorial-bar-actions">
+        <button type="button" id="open-compose-btn" class="btn-primary">+ Publish New Update</button>
+        <button type="button" id="open-importer-btn" class="btn-secondary">Quick-Import from Web / IG</button>
+        <button type="button" id="reset-demo-btn" class="btn-secondary">Reset Demo Data</button>
+        <button type="button" id="admin-logout-btn" class="btn-ghost">Log Out</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-Column Asymmetric Content Layout (68% Main Feed / 32% Utility Sidebar) -->
+  <main id="main-content" class="container portal-grid">
+    <!-- Left Column: Main Feed (68%) -->
+    <section class="main-feed-col" aria-live="polite">
+      <div class="feed-header-row">
         <div>
-          <span class="mono-pill mono-pill-maroon">EDITOR SESSION ACTIVE</span>
-          <span>You can publish verified updates, edit or delete sample templates, and update Campus Guide locations.</span>
+          <h2 id="feed-section-title" class="feed-section-title">All Campus Updates</h2>
+          <p id="feed-status-note" class="feed-status-note">Showing 6 verified demonstration entries</p>
         </div>
-        <div class="admin-banner-actions">
-          <button type="button" id="banner-new-post-btn" class="btn-primary">+ New Dispatch</button>
-          <button type="button" id="banner-clear-samples-btn" class="btn-secondary">Clear Sample Templates</button>
-        </div>
+        <button type="button" id="reset-filters-btn" class="link-btn" hidden>Clear active filter</button>
       </div>
 
-      <!-- Top Spotlight Strip (Bento Pinboard + Urgent Circulars Rail) -->
-      <section id="spotlight-strip" class="spotlight-bento" aria-label="Top Spotlight and Active Circulars">
-        <!-- Populated by script.js -->
+      <div id="feed-list" class="editorial-feed-list">
+        <!-- Horizontal editorial rows populated by script.js -->
+      </div>
+    </section>
+
+    <!-- Right Column: Interactive Utility Sidebar (32%) -->
+    <aside class="utility-sidebar" aria-label="Campus Photo Lookup and Official Channels">
+      <!-- 1. Campus Photo Lookup Quick-Widget -->
+      <section class="sidebar-card">
+        <div class="sidebar-card-head">
+          <span class="mono-badge">VISUAL DIRECTORY</span>
+          <h3>Campus Photo Lookup</h3>
+        </div>
+        <p class="sidebar-card-desc">
+          Upload a building or lab photo—or pick a verified landmark—to view departments, hours, and linked circulars.
+        </p>
+
+        <div id="sidebar-dropzone" class="sidebar-dropzone" tabindex="0" role="button" aria-label="Drop or upload a campus photo">
+          <input type="file" id="sidebar-file-input" accept="image/*" hidden />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Drop photo here or <strong>browse file</strong></span>
+        </div>
+
+        <div class="sidebar-presets-label">
+          <span>Verified Campus Presets</span>
+          <button type="button" id="sidebar-open-full-lookup" class="link-btn">Open Full Tool &rarr;</button>
+        </div>
+
+        <div id="sidebar-presets-grid" class="sidebar-presets-grid">
+          <!-- 6 quick preset buttons populated by script.js -->
+        </div>
       </section>
 
-      <!-- Varied Cards Bento / Story-Strip Grid -->
-      <div class="feed-section-bar">
-        <h2 id="feed-heading" class="feed-heading">Latest Campus Dispatches</h2>
-        <span id="feed-count-label" class="mono-label">0 entries</span>
-      </div>
-
-      <div id="bento-feed-grid" class="bento-feed-grid">
-        <!-- Populated by script.js with Feature, Notice Slip, and Visual Photo Cards -->
-      </div>
-    </section>
-
-    <!-- Interactive "Campus Lens" (Photo Spotter & Verified Place Guide) -->
-    <section id="campus-lens-view" class="campus-lens-panel" hidden>
-      <div class="lens-top-bar">
-        <div>
-          <span class="mono-pill">VERIFIED CAMPUS DIRECTORY</span>
-          <h2 class="lens-title">Snap &amp; Explore Campus</h2>
-          <p class="lens-subtitle">
-            Upload or snap a photo of a campus building, lab, or facility—or select a verified campus zone card below—to inspect its Verified Campus Guide sheet and recent tagged notices.
-          </p>
-        </div>
-        <button type="button" id="lens-back-btn" class="btn-secondary">&larr; Back to Dispatches</button>
-      </div>
-
-      <div class="lens-split-layout">
-        <!-- Left Column: Photo Capture + Verified Campus Zones -->
-        <div class="lens-left-col">
-          <div id="lens-dropzone" class="lens-dropzone" tabindex="0" role="button" aria-label="Upload or snap a campus photo">
-            <input type="file" id="lens-file-input" accept="image/*" hidden />
-            <input type="file" id="lens-camera-input" accept="image/*" capture="environment" hidden />
-
-            <div id="dropzone-idle" class="dropzone-idle">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                <circle cx="12" cy="13" r="4"></circle>
-              </svg>
-              <p class="dropzone-heading">Upload or snap a campus spot</p>
-              <p class="dropzone-hint">Matches visible architectural &amp; academic features against the admin-verified campus directory.</p>
-              <div class="dropzone-actions">
-                <button type="button" id="lens-choose-btn" class="btn-secondary">Choose Photo</button>
-                <button type="button" id="lens-snap-btn" class="btn-primary">Use Camera</button>
-              </div>
-            </div>
-
-            <div id="dropzone-active" class="dropzone-active" hidden>
-              <img id="lens-preview-img" alt="Campus spot photo preview" />
-              <div class="preview-footer">
-                <span id="lens-file-meta" class="mono-label">photo.jpg</span>
-                <button type="button" id="lens-clear-btn" class="text-btn">Clear photo</button>
-              </div>
-            </div>
-          </div>
-
-          <details class="vision-accordion">
-            <summary>Optional: Gemini Vision API (Strict Directory Matching)</summary>
-            <div class="vision-accordion-body">
-              <p>
-                Without an API key, Campus Lens runs locally using filename cues and manual zone selection. You may optionally enter a Gemini API key (stored locally in your browser) to match visible architectural/academic cues strictly against the verified directory without inventing facts.
-              </p>
-              <div class="vision-key-inputs">
-                <label for="gemini-key-input" class="sr-only">Gemini API Key</label>
-                <input type="password" id="gemini-key-input" placeholder="AIza... (optional)" autocomplete="off" />
-                <button type="button" id="save-gemini-key-btn" class="btn-secondary">Save</button>
-              </div>
-              <p id="gemini-status-text" class="mono-label vision-status">Local directory matcher active</p>
-            </div>
-          </details>
-
-          <div class="verified-zones-header">
-            <h3>Verified Campus Zones</h3>
-            <span class="mono-label">Click any space</span>
-          </div>
-          <div id="verified-zones-grid" class="verified-zones-grid">
-            <!-- Populated by script.js -->
-          </div>
+      <!-- 2. Official Campus Channels & Quick Directory -->
+      <section class="sidebar-card">
+        <div class="sidebar-card-head">
+          <span class="mono-badge">OFFICIAL CHANNELS</span>
+          <h3>Campus Links &amp; Helpdesk</h3>
         </div>
 
-        <!-- Right Column: Structured "Verified Campus Guide" Sheet -->
-        <div class="lens-right-col">
-          <div id="verified-guide-sheet" class="guide-sheet">
-            <!-- Populated by script.js -->
+        <ul class="channel-links-list">
+          <li>
+            <a href="https://www.amrita.edu/campus/chennai/" target="_blank" rel="noopener noreferrer" class="channel-link-item">
+              <div>
+                <strong>Amrita Chennai Official Portal</strong>
+                <span>amrita.edu/campus/chennai</span>
+              </div>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.amrita.edu/admissions/" target="_blank" rel="noopener noreferrer" class="channel-link-item">
+              <div>
+                <strong>Academics &amp; Admissions</strong>
+                <span>amrita.edu/admissions</span>
+              </div>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/amritachennai/" target="_blank" rel="noopener noreferrer" class="channel-link-item">
+              <div>
+                <strong>Official Campus Instagram</strong>
+                <span>@amritachennai</span>
+              </div>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+        </ul>
+
+        <dl class="helpdesk-list">
+          <div class="helpdesk-row">
+            <dt>Campus Location</dt>
+            <dd>337/1A, Vengal Village, Tiruvallur Dist., TN – 601103</dd>
           </div>
-        </div>
-      </div>
-    </section>
+          <div class="helpdesk-row">
+            <dt>Academic &amp; Exam Cell</dt>
+            <dd>Block A Ground Floor • Mon–Fri, 8:30 AM – 5:00 PM</dd>
+          </div>
+          <div class="helpdesk-row">
+            <dt>Central Library</dt>
+            <dd>Block A East Wing • Mon–Sat (Extended hours during exams)</dd>
+          </div>
+          <div class="helpdesk-row">
+            <dt>Transport Desk</dt>
+            <dd>Vengal Main Gate • Morning arrival &amp; 4:30 / 5:45 PM bays</dd>
+          </div>
+        </dl>
+      </section>
+    </aside>
   </main>
 
-  <!-- Discreet Footer -->
-  <footer class="zine-footer">
+  <!-- Footer -->
+  <footer class="portal-footer">
     <div class="container footer-inner">
-      <div>
-        <strong class="footer-brand">AMRITA CHENNAI DISPATCH</strong>
-        <p class="footer-note">
-          Amrita Vishwa Vidyapeetham, Chennai Campus • Vengal, Tiruvallur District, Tamil Nadu. Student visitors browse in read-only mode.
-        </p>
+      <div class="footer-left">
+        <strong>AMRITA CAMPUS DISPATCH &amp; VISUAL DIRECTORY</strong>
+        <p>Amrita Vishwa Vidyapeetham, Chennai Campus • Vengal, Tiruvallur District, Tamil Nadu</p>
       </div>
-      <div class="footer-actions">
-        <button type="button" id="footer-lens-btn" class="text-btn">Campus Guide</button>
-        <span aria-hidden="true">•</span>
-        <button type="button" id="footer-admin-btn" class="text-btn">Editor / Admin Login</button>
+
+      <div class="footer-right">
+        <button type="button" id="demo-mode-toggle-btn" class="demo-mode-badge" aria-pressed="true" title="Toggle Prototype Demo Mode indicator">
+          <span class="demo-dot" aria-hidden="true"></span>
+          <span id="demo-mode-label">Prototype Demo Mode: On</span>
+        </button>
+        <button type="button" id="footer-lookup-btn" class="link-btn">Visual Directory</button>
+        <button type="button" id="footer-admin-btn" class="link-btn">Admin Login</button>
       </div>
     </div>
   </footer>
 
-  <!-- Distraction-Free Slide-Over Article & Circular Reading Sheet -->
-  <div id="reader-backdrop" class="sheet-backdrop" hidden>
-    <aside id="reader-sheet" class="reader-sheet" role="dialog" aria-modal="true" aria-labelledby="reader-headline">
-      <div class="sheet-topbar">
-        <div class="sheet-badges">
-          <span id="reader-category" class="mono-pill">CATEGORY</span>
-          <span id="reader-urgent" class="urgent-stamp" hidden>URGENT CIRCULAR</span>
-          <span id="reader-sample" class="sample-stamp" hidden>SAMPLE TEMPLATE</span>
+  <!-- ======================================================================
+       MODAL 1: Full Notice / Article Reader Modal
+       ====================================================================== -->
+  <div id="reader-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="reader-headline">
+    <div class="modal-card reader-modal-card">
+      <div class="modal-header">
+        <div class="modal-badges">
+          <span id="reader-category" class="cat-badge">CATEGORY</span>
+          <span id="reader-urgent" class="urgent-badge" hidden>URGENT CIRCULAR</span>
+          <span id="reader-demo" class="demo-tag" hidden>DEMO ENTRY</span>
         </div>
-        <div class="sheet-actions">
-          <button type="button" id="reader-share-btn" class="btn-secondary">Share / Copy Link</button>
-          <button type="button" id="reader-close-btn" class="icon-close-btn" aria-label="Close reading sheet">&times;</button>
+        <div class="modal-header-actions">
+          <button type="button" id="reader-copy-btn" class="btn-secondary">Copy Link / Share Notice</button>
+          <button type="button" id="reader-close-btn" class="close-btn" aria-label="Close notice modal">&times;</button>
         </div>
       </div>
 
-      <article class="reader-body">
-        <div class="reader-meta-strip">
-          <span>Source: <strong id="reader-source">Office</strong></span>
-          <span class="mono-label" id="reader-notice-id">ID</span>
-          <span class="mono-label" id="reader-date">Date</span>
+      <div class="reader-modal-body">
+        <div class="reader-meta-grid">
+          <div><span class="meta-label">Issuing Department</span><strong id="reader-dept">Department</strong></div>
+          <div><span class="meta-label">Circular Ref ID</span><strong class="mono-text" id="reader-ref">REF</strong></div>
+          <div><span class="meta-label">Published Date</span><strong id="reader-date">Date</strong></div>
+          <div>
+            <span class="meta-label">Campus Location</span>
+            <button type="button" id="reader-location-btn" class="link-btn">Location</button>
+          </div>
         </div>
 
-        <h2 id="reader-headline" class="reader-headline">Headline</h2>
+        <h2 id="reader-headline" class="reader-headline">Notice Headline</h2>
         <p id="reader-summary" class="reader-summary"></p>
 
         <figure id="reader-figure" class="reader-figure">
@@ -260,247 +262,284 @@
 
         <div id="reader-prose" class="reader-prose"></div>
 
-        <div id="reader-location-box" class="reader-location-box" hidden>
-          <div>
-            <span class="mono-label">TAGGED CAMPUS SPACE</span>
-            <strong id="reader-location-name">Location</strong>
-          </div>
-          <button type="button" id="reader-open-guide-btn" class="btn-secondary">Open Verified Guide &rarr;</button>
-        </div>
+        <div class="reader-footer-bar">
+          <a id="reader-source-link" href="https://www.amrita.edu/campus/chennai/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <span id="reader-source-label">Official Campus Source</span> &#8599;
+          </a>
 
-        <div id="reader-admin-controls" class="reader-admin-bar" hidden>
-          <button type="button" id="reader-edit-btn" class="btn-secondary">Edit in Editorial Desk</button>
-          <button type="button" id="reader-delete-btn" class="btn-danger">Delete Dispatch</button>
+          <div id="reader-admin-actions" class="reader-admin-actions" hidden>
+            <button type="button" id="reader-edit-btn" class="btn-secondary">Edit Notice</button>
+            <button type="button" id="reader-delete-btn" class="btn-danger">Delete Notice</button>
+          </div>
         </div>
-      </article>
-    </aside>
+      </div>
+    </div>
   </div>
 
-  <!-- Admin Passcode Modal -->
-  <div id="login-modal-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
-    <div class="login-modal">
-      <div class="login-modal-head">
+  <!-- ======================================================================
+       MODAL 2: Campus Photo Lookup (Visual Campus Guide)
+       ====================================================================== -->
+  <div id="lookup-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lookup-modal-title">
+    <div class="modal-card lookup-modal-card">
+      <div class="modal-header">
         <div>
-          <span class="mono-pill">RESTRICTED ACCESS</span>
-          <h2 id="login-modal-title">Editor / Admin Login</h2>
+          <span class="mono-badge">VISUAL CAMPUS GUIDE</span>
+          <h2 id="lookup-modal-title" class="modal-title">Campus Photo Lookup</h2>
         </div>
-        <button type="button" id="login-close-btn" class="icon-close-btn" aria-label="Close login modal">&times;</button>
+        <button type="button" id="lookup-close-btn" class="close-btn" aria-label="Close Campus Photo Lookup">&times;</button>
       </div>
-      <form id="admin-login-form" class="login-form">
-        <p class="login-desc">
-          Student readers browse in read-only mode. Enter the editorial passcode to publish verified dispatches, remove sample templates, or update the Campus Guide.
+
+      <div class="lookup-workspace">
+        <!-- Left Pane: Upload & Landmark Presets -->
+        <div class="lookup-left">
+          <div id="lookup-dropzone" class="lookup-dropzone" tabindex="0" role="button" aria-label="Upload or drop a campus photo">
+            <input type="file" id="lookup-file-input" accept="image/*" hidden />
+            <input type="file" id="lookup-camera-input" accept="image/*" capture="environment" hidden />
+
+            <div id="lookup-idle" class="lookup-idle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <p class="drop-title">Upload or snap any campus photo</p>
+              <p class="drop-sub">Previews locally via FileReader and matches against verified campus dossiers.</p>
+              <div class="drop-btns">
+                <button type="button" id="lookup-browse-btn" class="btn-secondary">Choose Photo</button>
+                <button type="button" id="lookup-camera-btn" class="btn-primary">Camera Capture</button>
+              </div>
+            </div>
+
+            <div id="lookup-preview-wrap" class="lookup-preview-wrap" hidden>
+              <img id="lookup-preview-img" alt="Uploaded campus photo preview" />
+              <div class="lookup-preview-bar">
+                <span id="lookup-preview-meta" class="mono-text">photo.jpg</span>
+                <button type="button" id="lookup-clear-btn" class="link-btn">Clear photo</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="gemini-hook-box">
+            <summary>Optional: Gemini Vision API Hook (for live AI visual recognition)</summary>
+            <div class="gemini-hook-body">
+              <p>
+                Works offline out of the box using the smart local matcher + verified landmark presets. To test live Gemini Vision classification during your demo, paste a Gemini API key below (stored only in this browser).
+              </p>
+              <div class="gemini-input-row">
+                <label for="gemini-api-input" class="sr-only">Gemini API Key</label>
+                <input type="password" id="gemini-api-input" placeholder="AIza... (optional)" autocomplete="off" />
+                <button type="button" id="save-gemini-btn" class="btn-secondary">Save Key</button>
+              </div>
+              <span id="gemini-mode-status" class="mono-text gemini-status">Active Mode: Local Matcher + Verified Presets</span>
+            </div>
+          </details>
+
+          <div class="presets-section-head">
+            <h3>Verified Campus Landmark Presets</h3>
+            <span class="mono-text">Instant classroom demo</span>
+          </div>
+          <div id="lookup-presets-grid" class="lookup-presets-grid">
+            <!-- 6 preset cards populated by script.js -->
+          </div>
+        </div>
+
+        <!-- Right Pane: Structured Campus Place Dossier -->
+        <div id="lookup-dossier-pane" class="lookup-right">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: Admin / Faculty Editor Login Modal
+       ====================================================================== -->
+  <div id="login-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-card login-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="mono-badge">RESTRICTED EDITORIAL ACCESS</span>
+          <h2 id="login-title" class="modal-title">Admin / Faculty Editor Login</h2>
+        </div>
+        <button type="button" id="login-close-btn" class="close-btn" aria-label="Close login modal">&times;</button>
+      </div>
+      <form id="login-form" class="login-form">
+        <p class="login-hint-copy">
+          Student visitors view the portal in read-only mode. Sign in to publish updates, import official website/Instagram posts, or edit/delete entries live.
         </p>
         <div class="form-field">
-          <label for="admin-passcode-input">Editorial Passcode</label>
-          <input type="password" id="admin-passcode-input" required placeholder="Enter passcode (demo: AMRITA2026)" autocomplete="current-password" />
+          <label for="passcode-input">Editor Passcode</label>
+          <input type="password" id="passcode-input" required placeholder="Enter passcode" autocomplete="current-password" />
+          <span class="subtle-demo-hint">Prototype Evaluation Passcode: <code>AMRITA2026</code></span>
         </div>
         <p id="login-error" class="form-error" hidden role="alert"></p>
-        <div class="login-actions">
+        <div class="modal-footer-btns">
           <button type="button" id="login-cancel-btn" class="btn-secondary">Cancel</button>
-          <button type="submit" class="btn-primary">Unlock Editorial Desk</button>
+          <button type="submit" class="btn-primary">Sign In as Editor</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Admin-Only Editorial Desk Drawer -->
-  <div id="desk-backdrop" class="sheet-backdrop" hidden>
-    <aside id="editorial-desk-drawer" class="desk-drawer" role="dialog" aria-modal="true" aria-labelledby="desk-title">
-      <div class="sheet-topbar">
+  <!-- ======================================================================
+       MODAL 4: Admin Publisher & Official Source Importer Modal
+       ====================================================================== -->
+  <div id="publisher-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="publisher-title">
+    <div class="modal-card publisher-modal-card">
+      <div class="modal-header">
         <div>
-          <span class="mono-pill mono-pill-maroon">ADMIN EDITORIAL DESK</span>
-          <h2 id="desk-title" class="desk-heading">Manage Dispatches &amp; Guide</h2>
+          <span class="mono-badge mono-badge-maroon">EDITORIAL WORKSPACE</span>
+          <h2 id="publisher-title" class="modal-title">Publish or Import Official Update</h2>
         </div>
-        <div class="sheet-actions">
-          <button type="button" id="desk-logout-btn" class="text-btn">Log out</button>
-          <button type="button" id="desk-close-btn" class="icon-close-btn" aria-label="Close Editorial Desk">&times;</button>
-        </div>
+        <button type="button" id="publisher-close-btn" class="close-btn" aria-label="Close publisher modal">&times;</button>
       </div>
 
-      <div class="desk-mode-tabs" role="tablist">
-        <button type="button" class="desk-tab is-active" data-desk-tab="articles" role="tab" aria-selected="true">Publish / Edit Dispatch</button>
-        <button type="button" class="desk-tab" data-desk-tab="locations" role="tab" aria-selected="false">Verified Campus Guide</button>
+      <div class="publisher-tabs" role="tablist">
+        <button type="button" class="pub-tab is-active" data-pub-tab="compose" role="tab" aria-selected="true">Compose / Edit Notice</button>
+        <button type="button" class="pub-tab" data-pub-tab="import" role="tab" aria-selected="false">Quick-Import from Website / Instagram</button>
       </div>
 
-      <!-- Tab 1: Articles & Circulars CRUD -->
-      <div id="desk-articles-panel" class="desk-panel">
-        <form id="article-editor-form" class="desk-form" novalidate>
-          <input type="hidden" id="edit-article-id" />
+      <!-- Tab A: Compose / Edit Update -->
+      <form id="compose-form" class="publisher-form" novalidate>
+        <input type="hidden" id="compose-edit-id" />
 
-          <div class="form-field">
-            <label for="art-headline">Headline <span aria-hidden="true">*</span></label>
-            <input type="text" id="art-headline" maxlength="160" required placeholder="Clear, verified announcement headline" />
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="art-category">Section <span aria-hidden="true">*</span></label>
-              <select id="art-category" required>
-                <option value="Exams & Academics">Exams &amp; Academics</option>
-                <option value="Placements">Placements</option>
-                <option value="Sports">Sports</option>
-                <option value="Culturals & Clubs">Culturals &amp; Clubs</option>
-                <option value="Campus Circulars">Campus Circulars</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="art-format">Card Format</label>
-              <select id="art-format">
-                <option value="feature">Wide Feature Card</option>
-                <option value="slip">Stamped Notice Slip</option>
-                <option value="visual">Visual Photo-Card</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="art-source">Official Source / Dept <span aria-hidden="true">*</span></label>
-              <input type="text" id="art-source" required placeholder="e.g., Office of Examinations" />
-            </div>
-            <div class="form-field">
-              <label for="art-notice-id">Notice / Ref ID</label>
-              <input type="text" id="art-notice-id" placeholder="e.g., EXAM-2026-14" />
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="art-date">Date Label <span aria-hidden="true">*</span></label>
-              <input type="text" id="art-date" required placeholder="e.g., Dec 7, 2026" />
-            </div>
-            <div class="form-field">
-              <label for="art-location">Tagged Campus Space</label>
-              <select id="art-location">
-                <!-- Populated dynamically from verified locations -->
-              </select>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="art-summary">Short Summary (1–2 sentences)</label>
-            <input type="text" id="art-summary" maxlength="220" placeholder="Concise overview shown on the feed card" />
-          </div>
-
-          <div class="form-field">
-            <label for="art-body">Full Dispatch Text <span aria-hidden="true">*</span></label>
-            <textarea id="art-body" rows="5" required placeholder="Verified details, official instructions, timings, or links..."></textarea>
-          </div>
-
-          <div class="form-field">
-            <label for="art-photo">Optional Photo Upload</label>
-            <input type="file" id="art-photo" accept="image/*" />
-            <div id="art-photo-preview-wrap" class="upload-preview" hidden>
-              <img id="art-photo-preview" alt="Dispatch attachment preview" />
-              <button type="button" id="art-photo-remove-btn" class="text-btn">Remove photo</button>
-            </div>
-          </div>
-
-          <div class="checkbox-row">
-            <label class="checkbox-pill">
-              <input type="checkbox" id="art-urgent" />
-              <span>Urgent Circular (Ochre Badge)</span>
-            </label>
-            <label class="checkbox-pill">
-              <input type="checkbox" id="art-pinned" />
-              <span>Pin as Top Spotlight</span>
-            </label>
-          </div>
-
-          <p id="art-form-error" class="form-error" hidden role="alert"></p>
-
-          <div class="desk-form-actions">
-            <button type="button" id="art-reset-form-btn" class="btn-secondary">Reset Form</button>
-            <button type="submit" id="art-submit-btn" class="btn-primary">Publish Verified Dispatch</button>
-          </div>
-        </form>
-
-        <div class="desk-manage-list">
-          <div class="manage-list-head">
-            <h3>Published &amp; Template Posts</h3>
-            <div class="manage-list-tools">
-              <button type="button" id="desk-clear-samples-btn" class="text-btn">Delete all [Sample Template] posts</button>
-              <button type="button" id="desk-restore-samples-btn" class="text-btn">Restore templates</button>
-            </div>
-          </div>
-          <ul id="desk-articles-list" class="manage-items-ul">
-            <!-- Populated by script.js -->
-          </ul>
+        <div class="form-field">
+          <label for="comp-headline">Headline <span aria-hidden="true">*</span></label>
+          <input type="text" id="comp-headline" maxlength="160" required placeholder="e.g., End-Semester Theory Timetable Circular Published" />
         </div>
-      </div>
 
-      <!-- Tab 2: Verified Campus Guide CRUD -->
-      <div id="desk-locations-panel" class="desk-panel" hidden>
-        <form id="location-editor-form" class="desk-form" novalidate>
-          <input type="hidden" id="edit-location-id" />
-
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="loc-name">Official Place Name <span aria-hidden="true">*</span></label>
-              <input type="text" id="loc-name" required placeholder="e.g., Central Library" />
-            </div>
-            <div class="form-field">
-              <label for="loc-zone">Campus Zone / Role <span aria-hidden="true">*</span></label>
-              <input type="text" id="loc-zone" required placeholder="e.g., Academic Resource Facility" />
-            </div>
-          </div>
-
+        <div class="form-row-2">
           <div class="form-field">
-            <label for="loc-block">Block / Floor Info <span aria-hidden="true">*</span></label>
-            <input type="text" id="loc-block" required placeholder="Verified block, wing, or floor details" />
+            <label for="comp-category">Category <span aria-hidden="true">*</span></label>
+            <select id="comp-category" required>
+              <option value="Exams & Academics">Exams &amp; Academics</option>
+              <option value="Placements (CIR)">Placements (CIR)</option>
+              <option value="Sports">Sports</option>
+              <option value="Culturals & Clubs">Culturals &amp; Clubs</option>
+              <option value="Official Circulars">Official Circulars</option>
+            </select>
           </div>
-
           <div class="form-field">
-            <label for="loc-facilities">Departments / Facilities (one per line) <span aria-hidden="true">*</span></label>
-            <textarea id="loc-facilities" rows="4" required placeholder="List verified departments, labs, or services inside..."></textarea>
+            <label for="comp-dept">Issuing Department / Club <span aria-hidden="true">*</span></label>
+            <input type="text" id="comp-dept" required placeholder="e.g., Office of Controller of Examinations" />
           </div>
-
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="loc-hours">Open Hours <span aria-hidden="true">*</span></label>
-              <input type="text" id="loc-hours" required placeholder="Verified weekday / weekend timings" />
-            </div>
-            <div class="form-field">
-              <label for="loc-plate">Illustration Plate</label>
-              <select id="loc-plate">
-                <option value="academic">Academic Block</option>
-                <option value="library">Central Library</option>
-                <option value="labs">Laboratories</option>
-                <option value="auditorium">Auditorium</option>
-                <option value="cafeteria">Cafeteria</option>
-                <option value="sports">Sports Grounds</option>
-                <option value="hostels">Hostels</option>
-                <option value="transport">Transport / Bus Bay</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="loc-verified-by">Verified By / Office Note</label>
-            <input type="text" id="loc-verified-by" placeholder="e.g., Verified by Campus Office • Dec 2026" />
-          </div>
-
-          <p id="loc-form-error" class="form-error" hidden role="alert"></p>
-
-          <div class="desk-form-actions">
-            <button type="button" id="loc-reset-form-btn" class="btn-secondary">New Location</button>
-            <button type="submit" id="loc-submit-btn" class="btn-primary">Save Verified Place</button>
-          </div>
-        </form>
-
-        <div class="desk-manage-list">
-          <div class="manage-list-head">
-            <h3>Campus Guide Entries</h3>
-          </div>
-          <ul id="desk-locations-list" class="manage-items-ul">
-            <!-- Populated by script.js -->
-          </ul>
         </div>
-      </div>
-    </aside>
+
+        <div class="form-row-3">
+          <div class="form-field">
+            <label for="comp-location">Campus Location Tag <span aria-hidden="true">*</span></label>
+            <select id="comp-location" required>
+              <!-- Populated dynamically by script.js -->
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="comp-ref">Circular Ref ID</label>
+            <input type="text" id="comp-ref" placeholder="e.g., AVV/CHN/2026-25" />
+          </div>
+          <div class="form-field">
+            <label for="comp-date">Date <span aria-hidden="true">*</span></label>
+            <input type="text" id="comp-date" required placeholder="Dec 7, 2026" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="comp-summary">Concise Summary (2 lines shown on feed)</label>
+          <input type="text" id="comp-summary" maxlength="220" placeholder="Short summary of the notice or event" />
+        </div>
+
+        <div class="form-field">
+          <label for="comp-body">Full Notice / Article Content <span aria-hidden="true">*</span></label>
+          <textarea id="comp-body" rows="5" required placeholder="Enter complete verified circular text, timings, eligibility, or instructions..."></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="comp-source-url">Official Source URL (Website / Instagram)</label>
+            <input type="url" id="comp-source-url" placeholder="https://www.amrita.edu/campus/chennai/" />
+          </div>
+          <div class="form-field">
+            <label for="comp-image-url">Optional Image URL</label>
+            <input type="url" id="comp-image-url" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="comp-image-file">Or Upload Image File</label>
+          <input type="file" id="comp-image-file" accept="image/*" />
+          <div id="comp-image-preview-wrap" class="comp-preview" hidden>
+            <img id="comp-image-preview" alt="Uploaded notice image preview" />
+            <button type="button" id="comp-remove-image-btn" class="link-btn">Remove attached image</button>
+          </div>
+        </div>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="comp-urgent" />
+          <span>Mark as Urgent Circular</span>
+        </label>
+
+        <p id="compose-error" class="form-error" hidden role="alert"></p>
+
+        <div class="modal-footer-btns">
+          <button type="button" id="compose-cancel-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="compose-submit-btn" class="btn-primary">Publish to Live Feed</button>
+        </div>
+      </form>
+
+      <!-- Tab B: Quick-Import from Website / Instagram -->
+      <form id="import-form" class="publisher-form" hidden novalidate>
+        <p class="import-intro">
+          Paste a link and caption/text from <code>amrita.edu/campus/chennai/</code> or <code>@amritachennai</code> on Instagram to automatically format and publish it as an official campus card.
+        </p>
+
+        <div class="form-field">
+          <label for="imp-url">Official Post URL <span aria-hidden="true">*</span></label>
+          <input type="url" id="imp-url" required placeholder="https://www.instagram.com/p/... or https://www.amrita.edu/campus/chennai/..." />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="imp-category">Assign Category <span aria-hidden="true">*</span></label>
+            <select id="imp-category" required>
+              <option value="Culturals & Clubs">Culturals &amp; Clubs</option>
+              <option value="Exams & Academics">Exams &amp; Academics</option>
+              <option value="Placements (CIR)">Placements (CIR)</option>
+              <option value="Sports">Sports</option>
+              <option value="Official Circulars">Official Circulars</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="imp-location">Tag Campus Location <span aria-hidden="true">*</span></label>
+            <select id="imp-location" required>
+              <!-- Populated dynamically by script.js -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="imp-caption">Pasted Caption / Official Announcement Text <span aria-hidden="true">*</span></label>
+          <textarea id="imp-caption" rows="6" required placeholder="Paste the full announcement or Instagram caption here. The first line becomes the headline automatically..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="imp-image-url">Optional Post Image URL</label>
+          <input type="url" id="imp-image-url" placeholder="https://..." />
+        </div>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="imp-urgent" />
+          <span>Mark imported post as Urgent Circular</span>
+        </label>
+
+        <p id="import-error" class="form-error" hidden role="alert"></p>
+
+        <div class="modal-footer-btns">
+          <button type="button" id="import-cancel-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Format &amp; Import to Feed</button>
+        </div>
+      </form>
+    </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Confirmation Toast -->
   <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
