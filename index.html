@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Amrita Chronicle — Amrita Vishwa Vidyapeetham, Chennai Campus</title>
+  <meta name="description" content="The Independent Digital Newspaper of Amrita Vishwa Vidyapeetham, Chennai Campus (Vengal, Tiruvallur District)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to stories</a>
+
+  <!-- Top Utility Bar -->
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-meta">
+          <span class="campus-tag">Vengal, Tiruvallur • Chennai Campus</span>
+          <span class="meta-sep" aria-hidden="true">|</span>
+          <time id="live-date" datetime="2026-12-07">Monday, December 7, 2026</time>
+          <span class="meta-sep hide-sm" aria-hidden="true">|</span>
+          <span class="issue-tag hide-sm">Vol. VII, No. 14 • Odd Semester</span>
+        </div>
+
+        <div class="utility-actions">
+          <div class="theme-switcher" role="group" aria-label="Reading mode">
+            <button type="button" class="theme-btn is-active" data-theme-value="light" title="Paper Light Mode">Paper</button>
+            <button type="button" class="theme-btn" data-theme-value="sepia" title="Warm Sepia Mode">Sepia</button>
+            <button type="button" class="theme-btn" data-theme-value="dark" title="Night Ink Mode">Dark</button>
+          </div>
+
+          <button type="button" id="saved-toggle-btn" class="utility-btn" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Saved (<span id="saved-count">0</span>)</span>
+          </button>
+
+          <button type="button" id="open-lens-btn" class="utility-btn utility-btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>Identify a Campus Spot</span>
+          </button>
+
+          <button type="button" id="open-newsroom-btn" class="utility-btn utility-btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Post an Update</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Broadsheet Masthead -->
+    <div class="masthead">
+      <div class="container masthead-inner">
+        <aside class="masthead-ear masthead-ear-left" aria-label="Campus weather">
+          <span class="ear-kicker">Vengal Campus Weather</span>
+          <strong class="ear-value">29°C • Partly Cloudy</strong>
+          <span class="ear-note">Light northeast breeze • Library AC open</span>
+        </aside>
+
+        <div class="masthead-center">
+          <p class="masthead-kicker">Amrita Vishwa Vidyapeetham • Chennai Campus</p>
+          <h1 class="masthead-title">
+            <a href="#front-page" id="masthead-home-link">THE AMRITA CHRONICLE</a>
+          </h1>
+          <p class="masthead-subtitle">
+            The Independent Digital Newspaper of Amrita Vishwa Vidyapeetham, Chennai Campus
+          </p>
+        </div>
+
+        <aside class="masthead-ear masthead-ear-right" aria-label="Shuttle status">
+          <span class="ear-kicker">Evening Shuttle Desk</span>
+          <strong class="ear-value">4:30 PM &amp; 5:45 PM</strong>
+          <span class="ear-note">Koyambedu, Avadi &amp; Red Hills bays</span>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Live Campus Ticker -->
+    <div class="ticker-bar" aria-label="Urgent campus notices">
+      <div class="container ticker-inner">
+        <div class="ticker-label">
+          <span class="ticker-dot" aria-hidden="true"></span>
+          <span>CAMPUS WIRE</span>
+        </div>
+        <div class="ticker-viewport" id="ticker-viewport">
+          <button type="button" id="ticker-item-btn" class="ticker-item-btn">
+            <span class="ticker-badge" id="ticker-badge">URGENT</span>
+            <span class="ticker-text" id="ticker-text">Loading campus wire...</span>
+          </button>
+        </div>
+        <div class="ticker-controls">
+          <button type="button" id="ticker-prev-btn" class="ticker-ctrl" aria-label="Previous notice" title="Previous notice">&#8249;</button>
+          <button type="button" id="ticker-pause-btn" class="ticker-ctrl" aria-label="Pause ticker" title="Pause or resume ticker">&#10074;&#10074;</button>
+          <button type="button" id="ticker-next-btn" class="ticker-ctrl" aria-label="Next notice" title="Next notice">&#8250;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Navigation -->
+    <nav class="section-nav" aria-label="Newspaper sections">
+      <div class="container section-nav-inner">
+        <ul class="nav-tabs" id="nav-tabs" role="tablist">
+          <li><button type="button" class="nav-tab is-active" data-section="Front Page" role="tab" aria-selected="true">Front Page</button></li>
+          <li><button type="button" class="nav-tab" data-section="Exams & Academics" role="tab" aria-selected="false">Exams &amp; Academics</button></li>
+          <li><button type="button" class="nav-tab" data-section="Placements" role="tab" aria-selected="false">Placements</button></li>
+          <li><button type="button" class="nav-tab" data-section="Sports" role="tab" aria-selected="false">Sports</button></li>
+          <li><button type="button" class="nav-tab" data-section="Culturals & Clubs" role="tab" aria-selected="false">Culturals &amp; Clubs</button></li>
+          <li><button type="button" class="nav-tab" data-section="Notices & Campus Life" role="tab" aria-selected="false">Notices &amp; Campus Life</button></li>
+          <li><button type="button" class="nav-tab nav-tab-lens" data-section="Campus Lens" role="tab" aria-selected="false">Campus Lens</button></li>
+        </ul>
+
+        <div class="nav-search">
+          <label for="search-input" class="sr-only">Search articles</label>
+          <input type="search" id="search-input" placeholder="Search headlines, clubs, circulars…" autocomplete="off" />
+          <button type="button" id="clear-search-btn" class="clear-search-btn" hidden aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="container main-layout">
+    <!-- Newspaper Broadsheet View (Front Page / Categories / Saved / Search) -->
+    <section id="newspaper-view" aria-live="polite">
+      <!-- Dynamic banner when searching or viewing Saved -->
+      <div id="filter-banner" class="filter-banner" hidden>
+        <div>
+          <span class="filter-kicker" id="filter-kicker">SECTION</span>
+          <h2 class="filter-title" id="filter-title">Filtered Stories</h2>
+        </div>
+        <button type="button" id="reset-filter-btn" class="text-action-btn">Return to Front Page</button>
+      </div>
+
+      <div class="broadsheet-grid">
+        <!-- Primary Editorial Column -->
+        <div class="editorial-primary" id="editorial-primary">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <!-- Right Newspaper Rail / Sidebar -->
+        <aside class="editorial-rail" aria-label="Campus briefs, bulletin, and poll">
+          <!-- Campus Briefs -->
+          <section class="rail-box" id="campus-briefs-box">
+            <div class="rail-header">
+              <h2 class="rail-title">Campus Briefs</h2>
+              <span class="rail-tag">Vengal Desk</span>
+            </div>
+            <ul class="briefs-list" id="campus-briefs-list">
+              <!-- Populated by script.js -->
+            </ul>
+          </section>
+
+          <!-- Today's Quick Bulletin -->
+          <section class="rail-box">
+            <div class="rail-header">
+              <h2 class="rail-title">Today's Quick Bulletin</h2>
+              <span class="rail-tag">Dec 7</span>
+            </div>
+            <dl class="bulletin-list">
+              <div class="bulletin-item">
+                <dt>AUMS Hall Ticket Window</dt>
+                <dd>Opens Dec 11, 10:00 AM • Condonation closes Dec 11, 4:00 PM</dd>
+              </div>
+              <div class="bulletin-item">
+                <dt>Evening Exam Shuttles</dt>
+                <dd>Regular 4:30 PM + Extra 5:45 PM trip to Koyambedu &amp; Avadi</dd>
+              </div>
+              <div class="bulletin-item">
+                <dt>Central Library Hours</dt>
+                <dd>8:00 AM – 9:30 PM (Weekdays) • 9:00 AM – 5:00 PM (Sat)</dd>
+              </div>
+              <div class="bulletin-item">
+                <dt>Winter Hackathon Reg.</dt>
+                <dd>Team sign-ups close Dec 12, 11:59 PM at Coding Club Portal</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Quick Campus Poll -->
+          <section class="rail-box" id="campus-poll-box">
+            <div class="rail-header">
+              <h2 class="rail-title">Campus Pulse Poll</h2>
+              <span class="rail-tag" id="poll-total-votes">0 votes</span>
+            </div>
+            <p class="poll-question">Best study spot during exam week?</p>
+            <div class="poll-options" id="poll-options">
+              <!-- Populated by script.js -->
+            </div>
+            <p class="poll-footnote" id="poll-footnote">Click an option to cast your vote.</p>
+          </section>
+
+          <!-- Student Newsroom Callout -->
+          <section class="rail-box rail-box-muted">
+            <div class="rail-header">
+              <h2 class="rail-title">Student Newsroom</h2>
+              <span class="rail-tag">Contribute</span>
+            </div>
+            <p class="rail-copy">
+              Club coordinators, sports captains, and student reporters can file verified campus notices and match reports directly to the Chronicle.
+            </p>
+            <button type="button" id="rail-post-btn" class="rail-cta-btn">File a Story or Circular &rarr;</button>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Campus Lens View (Photo Spotter & Place Guide) -->
+    <section id="campus-lens-view" class="campus-lens-section" hidden>
+      <div class="lens-header">
+        <div>
+          <span class="section-kicker">Interactive Campus Utility</span>
+          <h2 class="section-heading">Campus Lens: Spotter &amp; Building Guide</h2>
+          <p class="section-lead">
+            New to the Vengal campus or looking for lab hours and room blocks? Upload or snap a photo of any campus building, or test with a sample landmark card below to open its structured Location Guide.
+          </p>
+        </div>
+        <button type="button" id="lens-back-btn" class="text-action-btn">&larr; Back to Front Page</button>
+      </div>
+
+      <div class="lens-workspace">
+        <!-- Upload & Quick Sample Column -->
+        <div class="lens-input-col">
+          <div class="lens-dropzone" id="lens-dropzone" tabindex="0" role="button" aria-label="Upload or drop a campus photo">
+            <input type="file" id="lens-file-input" accept="image/*" hidden />
+            <input type="file" id="lens-camera-input" accept="image/*" capture="environment" hidden />
+            <div class="dropzone-empty" id="dropzone-empty">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <p class="dropzone-title">Drop a campus photo here</p>
+              <p class="dropzone-sub">Works with phone camera shots, building plaques, or saved campus photos (JPG, PNG, WebP).</p>
+              <div class="dropzone-buttons">
+                <button type="button" id="lens-browse-btn" class="btn-secondary">Choose Photo</button>
+                <button type="button" id="lens-camera-btn" class="btn-primary">Snap with Camera</button>
+              </div>
+            </div>
+
+            <div class="dropzone-preview" id="dropzone-preview" hidden>
+              <img id="lens-preview-img" alt="Uploaded campus spot preview" />
+              <div class="preview-bar">
+                <span id="lens-preview-meta" class="preview-meta">photo.jpg</span>
+                <button type="button" id="lens-clear-photo-btn" class="text-action-btn">Clear photo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Gemini Vision Integration -->
+          <details class="vision-settings">
+            <summary>Optional: Connect Gemini Vision API for live photo recognition</summary>
+            <div class="vision-settings-body">
+              <p>
+                By default, Campus Lens uses a fast local preset matcher (filename cues + visual tone analysis + instant manual confirmation) with zero external calls. You may optionally paste a Gemini API key below (kept in your browser's local session only) to analyze uploaded photos via Gemini Vision.
+              </p>
+              <div class="vision-key-row">
+                <label for="gemini-api-key" class="sr-only">Gemini API Key</label>
+                <input type="password" id="gemini-api-key" placeholder="AIza... (optional)" autocomplete="off" />
+                <button type="button" id="save-api-key-btn" class="btn-secondary">Save Key</button>
+              </div>
+              <p id="vision-key-status" class="vision-status">Mode: Local Preset Matcher Active</p>
+            </div>
+          </details>
+
+          <!-- Quick-Test Sample Cards -->
+          <div class="sample-spots-wrap">
+            <div class="sample-spots-head">
+              <h3>Quick-Test Campus Landmarks</h3>
+              <span>Select any landmark to inspect its guide</span>
+            </div>
+            <div class="sample-spots-grid" id="sample-spots-grid">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Structured Campus Location Guide Output -->
+        <div class="lens-output-col" id="lens-output-col">
+          <div class="guide-card" id="lens-guide-card">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>THE AMRITA CHRONICLE</strong>
+        <p>Student-run digital broadsheet • Amrita Vishwa Vidyapeetham, Chennai Campus (Vengal, Tiruvallur – 601103)</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-jump-section="Exams & Academics">Academics</button>
+        <button type="button" class="footer-link-btn" data-jump-section="Placements">Placements</button>
+        <button type="button" class="footer-link-btn" data-jump-section="Sports">Sports</button>
+        <button type="button" class="footer-link-btn" data-jump-section="Notices & Campus Life">Transport &amp; Hostel</button>
+        <button type="button" id="footer-lens-btn" class="footer-link-btn">Campus Lens</button>
+        <button type="button" id="footer-newsroom-btn" class="footer-link-btn">Submit News</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div id="article-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-headline">
+    <div class="modal-dialog article-dialog">
+      <div class="modal-topbar">
+        <div class="modal-topbar-meta">
+          <span class="kicker-tag" id="modal-category">FRONT PAGE</span>
+          <span class="urgent-tag" id="modal-urgent" hidden>URGENT NOTICE</span>
+        </div>
+        <div class="modal-topbar-actions">
+          <button type="button" id="modal-bookmark-btn" class="utility-btn" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="modal-bookmark-label">Save</span>
+          </button>
+          <button type="button" id="modal-close-btn" class="icon-close-btn" aria-label="Close article">&times;</button>
+        </div>
+      </div>
+
+      <article class="modal-article-body">
+        <h2 id="modal-headline" class="modal-headline">Article Headline</h2>
+        <p id="modal-deck" class="modal-deck"></p>
+
+        <div class="modal-byline-bar">
+          <div>
+            <span class="byline-author" id="modal-author">By Staff Reporter</span>
+            <span class="meta-sep" aria-hidden="true">•</span>
+            <span id="modal-location">Main Academic Block</span>
+          </div>
+          <div>
+            <span id="modal-time">Updated 24 mins ago</span>
+            <span class="meta-sep" aria-hidden="true">•</span>
+            <span id="modal-readtime">3 min read</span>
+          </div>
+        </div>
+
+        <figure id="modal-figure" class="modal-figure">
+          <div id="modal-visual" class="modal-visual"></div>
+          <figcaption id="modal-caption" class="modal-caption"></figcaption>
+        </figure>
+
+        <div id="modal-content" class="modal-prose"></div>
+
+        <div id="modal-spot-link-wrap" class="modal-spot-callout" hidden>
+          <div>
+            <span class="spot-callout-kicker">Campus Place Reference</span>
+            <strong id="modal-spot-name">Central Library</strong>
+          </div>
+          <button type="button" id="modal-open-spot-btn" class="btn-secondary">View in Campus Lens &rarr;</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Student Newsroom ("Post an Update") Slide-over Drawer -->
+  <div id="newsroom-backdrop" class="drawer-backdrop" hidden>
+    <aside id="newsroom-drawer" class="newsroom-drawer" role="dialog" aria-modal="true" aria-labelledby="newsroom-title">
+      <div class="drawer-header">
+        <div>
+          <span class="section-kicker">Student Newsroom Desk</span>
+          <h2 id="newsroom-title" class="drawer-title">Publish a Campus Update</h2>
+        </div>
+        <button type="button" id="close-newsroom-btn" class="icon-close-btn" aria-label="Close newsroom drawer">&times;</button>
+      </div>
+
+      <form id="newsroom-form" class="newsroom-form" novalidate>
+        <p class="form-intro">
+          Reports published here appear immediately on the Chronicle front page and persist in your browser.
+        </p>
+
+        <div class="form-field">
+          <label for="post-headline">Headline <span aria-hidden="true">*</span></label>
+          <input type="text" id="post-headline" maxlength="140" required placeholder="e.g., Robotics Club Opens Rover Trial Sign-Ups for First-Years" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="post-category">Section Category <span aria-hidden="true">*</span></label>
+            <select id="post-category" required>
+              <option value="Exams & Academics">Exams &amp; Academics</option>
+              <option value="Placements">Placements</option>
+              <option value="Sports">Sports</option>
+              <option value="Culturals & Clubs">Culturals &amp; Clubs</option>
+              <option value="Notices & Campus Life">Notices &amp; Campus Life</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="post-location">Campus Location Tag <span aria-hidden="true">*</span></label>
+            <select id="post-location" required>
+              <option value="Main Academic Block">Main Academic Block</option>
+              <option value="Central Library">Central Library</option>
+              <option value="ECE & Robotics Labs">ECE &amp; Robotics Labs</option>
+              <option value="Main Auditorium">Main Auditorium</option>
+              <option value="Cafeteria">Cafeteria</option>
+              <option value="Sports Complex">Sports Complex</option>
+              <option value="Vengal Main Gate">Vengal Main Gate</option>
+              <option value="Hostel Block">Hostel Block</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="post-byline">Reporter or Club Byline <span aria-hidden="true">*</span></label>
+          <input type="text" id="post-byline" maxlength="80" required placeholder="e.g., Meenakshi Sundaram, ECE '27 or IEEE Student Branch" />
+        </div>
+
+        <div class="form-field">
+          <label for="post-body">Article Body <span aria-hidden="true">*</span></label>
+          <textarea id="post-body" rows="6" required placeholder="Write clear, factual campus reporting: who, what, where, timings, and registration details..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="post-image">Optional Photo Attachment</label>
+          <input type="file" id="post-image" accept="image/*" />
+          <div id="post-image-preview-wrap" class="post-image-preview" hidden>
+            <img id="post-image-preview" alt="Attached article preview" />
+            <button type="button" id="remove-post-image-btn" class="text-action-btn">Remove image</button>
+          </div>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="post-urgent" />
+          <span>
+            <strong>Mark as Urgent Notice</strong>
+            <small>Flags story with a notice badge and posts it to the top Campus Wire ticker.</small>
+          </span>
+        </label>
+
+        <div id="form-error" class="form-error" hidden role="alert"></div>
+
+        <div class="drawer-actions">
+          <button type="button" id="cancel-newsroom-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Publish to Chronicle</button>
+        </div>
+
+        <div class="newsroom-footer-tools">
+          <span id="submitted-count-note">0 reader-submitted updates stored locally</span>
+          <button type="button" id="reset-demo-btn" class="text-action-btn">Reset local submissions</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
